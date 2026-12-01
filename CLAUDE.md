@@ -12,17 +12,21 @@ npm run test         # Vitest watch mode
 npm run test:e2e     # Playwright mobile-viewport specs
 npm run test:e2e:ui  # Playwright UI mode
 npm run lint         # ESLint
+npm run generate:blog  # Compile content/blog/*.md into lib/generated/blog-content.ts
 ```
+
+`dev`, `build`, `test` and `test:run` run `generate:blog` first through `pre*` hooks. `lint` and the e2e scripts have no hook of their own. `test:e2e` still gets the generated file, because Playwright's `webServer` starts `npm run dev` (which runs `predev`) or reuses a dev server that already ran it.
 
 ## Architecture
 
-Single-page static-export Next.js app. The entire UI is a terminal emulator rendered by `<Terminal />`.
+Static-export Next.js app. The home page is a terminal emulator rendered by `<Terminal />`; the blog adds static `/blog` routes (see Blog).
 
 ```
 app/
   page.tsx              # Renders <Terminal />
   layout.tsx            # JetBrains Mono font, metadata
   globals.css           # Matte-black theme via Tailwind @theme inline
+  fonts/                # Self-hosted JetBrains Mono (.woff2) and its OFL.txt license
   blog/
     page.tsx            # /blog index (lists posts)
     [slug]/page.tsx     # Static per-post article page (SEO + shareable URL)
@@ -53,13 +57,20 @@ lib/
   commands.ts           # Command registry (registerCommand, executeCommand, getMatchingCommands)
   registerCommands.tsx   # All command registrations — add new commands here
   constants.ts          # USER, LINKS, PROJECTS, SKILLS, GITHUB_BADGES, ASCII_BANNER
-  blog.ts               # POSTS metadata array + getPost(); imports .md bodies
+  blog.ts               # POSTS metadata array + getPost(); bodies come from POST_BODIES
+  generated/            # blog-content.ts (POST_BODIES), built by generate:blog; gitignored
   types.ts              # Command, HistoryEntry, Project, Post interfaces
 
 content/
-  blog/                 # Post bodies as .md files (imported as raw strings)
+  blog/                 # Post bodies as .md files (compiled by generate:blog)
 public/
   blog/<slug>/          # Post images, referenced as /blog/<slug>/*.jpg
+scripts/
+  generate-blog-content.mjs  # Compiles content/blog/*.md into lib/generated/blog-content.ts
+
+__tests__/              # Vitest tests, mirroring the source tree
+e2e/                    # Playwright mobile-viewport specs and README.md
+decisions/              # Numbered decision records and their README.md index
 ```
 
 ## Command System
@@ -124,3 +135,14 @@ Tests that exercise terminal commands must import `@/lib/registerCommands` to po
 ## Static Export
 
 `next.config.ts` sets `output: "export"` — `next build` produces static HTML in `out/`. No API routes, no server-side data fetching. `next/image` uses `unoptimized: true`.
+
+## Deployment
+
+`wrangler.toml` serves `./out` as Cloudflare static assets. Cloudflare Workers Builds builds every push to `main` (the build settings live in the Cloudflare dashboard, not in the repo), so merging to `main` publishes the site. The repo has no deploy script and no GitHub Actions workflow, so pull requests get no automated check: run `npm run lint`, `npm run test:run` and `npm run build` locally before opening one. Merging is the owner's step. See [0005](decisions/0005-cloudflare-serves-the-static-export.md).
+
+## Where things are documented
+
+- `.claude/rules/` loads automatically as project memory. `README.md`, `workflow.md` and `architecture.md` always load. `commands.md`, `styling.md` and `testing.md` are path-scoped and load when you work on matching files. Start with [.claude/rules/README.md](.claude/rules/README.md), which indexes them.
+- `decisions/` holds one record per decision, with context, rejected alternatives and consequences. [decisions/README.md](decisions/README.md) has the index and the convention for adding one: take the next free number, use a kebab-case file name, follow the template, and link both ways when a record amends or supersedes another.
+- `README.md` covers setup, the scripts table, the project structure, adding a blog post and the font credits.
+- `e2e/README.md` covers the Playwright scope and the real-device debug workflow.
