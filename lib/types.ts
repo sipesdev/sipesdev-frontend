@@ -26,6 +26,6 @@ export interface Post {
   date: string; // ISO date, e.g. "2026-07-06"
   summary: string;
   tags: string[];
-  hero: string; // root-relative path, e.g. "/blog/matte-black/hero.jpg"
-  body: string; // raw markdown, imported from content/blog/<slug>.md
+  hero: string; // root-relative path, e.g. "/blog/oculink-egpu/hero.jpg"
+  body: string; // raw markdown, the POST_BODIES entry generated from content/blog/<slug>.md
 }

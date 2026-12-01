@@ -52,3 +52,8 @@ next-env.d.ts
 /playwright/.cache
 # Generated blog content (compiled from content/blog/*.md)
 /lib/generated/
+
+# Plans
+/PLAN.md
+/*-PLAN.md
+/.claude-plan/

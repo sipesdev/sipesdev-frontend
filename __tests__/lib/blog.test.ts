@@ -1,7 +1,7 @@
 /**
  * Tests for lib/blog.ts — the POSTS metadata registry and getPost() lookup.
- * Also proves the `.md` raw-string import resolves to real file content under
- * the Vitest markdownRaw() plugin (mirrors Turbopack's `type: "raw"`).
+ * Also proves the post bodies come from the generated POST_BODIES module
+ * (lib/generated/blog-content.ts, built from content/blog/*.md) as real content.
  */
 import { POSTS, getPost, formatDate } from "@/lib/blog";
 
