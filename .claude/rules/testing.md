@@ -1,8 +1,16 @@
+---
+paths:
+  - "__tests__/**"
+  - "e2e/**"
+  - "vitest.config.mts"
+  - "playwright.config.ts"
+---
+
 # Testing Rules
 
 ## Framework & Environment
 
-- **Test runner**: Vitest 4 with `jsdom` environment.
+- **Test runner**: Vitest 4 with `jsdom` environment. Why: [0003](../../decisions/0003-vitest-and-testing-library-on-jsdom.md).
 - **Globals enabled**: `describe`, `it`, `expect`, `vi`, `beforeAll`, `beforeEach`, `afterAll`, `afterEach` are available without imports.
 - **Assertion matchers**: `@testing-library/jest-dom` matchers (e.g., `toBeInTheDocument`, `toHaveTextContent`, `toHaveFocus`) are globally available via the setup file at `__tests__/setup.ts`. Do not import them in individual test files.
 - **Component rendering**: Use `@testing-library/react` (`render`, `screen`, `waitFor`, `within`).
@@ -15,15 +23,15 @@
   - `__tests__/components/terminal/Terminal.test.tsx` tests `components/terminal/Terminal.tsx`
   - `__tests__/lib/commands.test.ts` tests `lib/commands.ts`
   - `__tests__/components/output/outputs.test.tsx` tests output components
+- `__tests__/lib/blog-command.test.tsx` and `__tests__/components/terminal/TerminalInteraction.test.tsx` are exceptions. The first tests the `blog` command through the real registry, and the second runs multi-step flows on the full `<Terminal />`, so neither mirrors a single source file.
 - Test files use the `.test.ts` extension for pure logic and `.test.tsx` for anything rendering JSX.
 - The setup file at `__tests__/setup.ts` imports `@testing-library/jest-dom` and is loaded automatically by vitest.
 
 ## Running Tests
 
-- `vitest run` -- execute all tests once (CI mode).
-- `vitest` -- watch mode for development.
-- `npm run test` -- alias for `vitest` (watch mode).
-- `npm run test:run` -- alias for `vitest run`.
+- Run tests through the npm scripts. The `pretest` and `pretest:run` hooks run `npm run generate:blog`, which compiles `content/blog/*.md` into the gitignored `lib/generated/blog-content.ts` that `lib/blog.ts` imports. Calling `vitest` directly skips the hook and fails on a fresh checkout until the file exists. Why: [0013](../../decisions/0013-markdown-bodies-compiled-by-a-pre-hook.md).
+- `npm run test` -- watch mode (`vitest`), after the hook.
+- `npm run test:run` -- execute all tests once (`vitest run`), after the hook.
 
 ## Command Registry in Tests
 
@@ -33,11 +41,22 @@
 
 ## Mocking Conventions
 
-- **`next/image`**: Must be mocked in any test that renders components using `<Image>`. Replace with a plain `<img>` forwarding props:
+- **`next/image`**: Must be mocked in any test that renders components using `<Image>`. Only `AboutOutput.tsx` uses it, so this applies to tests that render `AboutOutput` directly or through `<Terminal />` or the `about` command. Replace with a plain `<img>` forwarding props:
   ```ts
   vi.mock("next/image", () => ({
     __esModule: true,
     default: (props: Record<string, unknown>) => <img {...props} />,
+  }));
+  ```
+- **`next/link`**: Blog tests (`BlogOutput.test.tsx`, `BlogPostOutput.test.tsx`, `blog-command.test.tsx`) mock it as a plain `<a href>` because there is no app-router context in jsdom. Any test that renders `BlogOutput` or `BlogPostOutput`, directly or through the `blog` command, needs the same mock:
+  ```tsx
+  import type { ReactNode } from "react";
+
+  vi.mock("next/link", () => ({
+    __esModule: true,
+    default: ({ href, children }: { href: string; children: ReactNode }) => (
+      <a href={href}>{children}</a>
+    ),
   }));
   ```
 - **`scrollIntoView`**: jsdom does not implement this. Polyfill it in `beforeAll` when testing the Terminal component:
@@ -67,7 +86,7 @@
 
 ## Playwright (mobile-viewport regression only)
 
-Playwright lives in `e2e/` and is scoped narrowly: catching layout bugs that jsdom cannot reproduce. **Do not migrate existing Vitest tests to Playwright** — Vitest + RTL remains the primary runner for unit and component tests.
+Playwright lives in `e2e/` and is scoped narrowly: catching layout bugs that jsdom cannot reproduce. Why: [0008](../../decisions/0008-playwright-only-for-mobile-viewport-regressions.md). **Do not migrate existing Vitest tests to Playwright**. Vitest + RTL remains the primary runner for unit and component tests.
 
 - **Config**: `playwright.config.ts` at the project root. `webServer` auto-boots `npm run dev` and reuses an existing dev server locally.
 - **Projects**: `Pixel 7` (Chromium mobile) and `iPhone 13` (WebKit mobile). No desktop projects — regressions at desktop sizes belong in Vitest.
