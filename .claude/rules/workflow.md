@@ -59,6 +59,7 @@ Merging to `main` publishes the site. Cloudflare Workers Builds is connected to 
 - `wrangler.toml` tells Cloudflare to serve `./out` as static assets. The build and deploy commands are set in the Cloudflare dashboard, not in the repository.
 - The repo has no deploy script and no `wrangler` dependency. A local `npm run build` only checks that the build passes; it is not what gets served.
 - Merging to `main` and any `wrangler` command are the owner's steps. Never run `wrangler` without the owner's go-ahead.
+- Two zone settings live only in the Cloudflare dashboard: the security.txt that Cloudflare serves at `/.well-known/security.txt`, whose Expires (1 December 2027) must be renewed before that date, and AI Labyrinth. Do not add `public/.well-known/security.txt`; Cloudflare serves its own file at that path, so a copy would at best be shadowed and at worst disagree with the dashboard ([0018](../../decisions/0018-cloudflare-serves-security-txt-and-ai-labyrinth-is-on.md)).
 
 ## Decisions
 
