@@ -4,7 +4,7 @@ A decision record states one choice that shapes the project, the problem behind 
 
 ## Convention
 
-- Take the next free number and a kebab-case file name: `0018-short-description.md`. Never reuse or renumber a number.
+- Take the next free number and a kebab-case file name: `00NN-short-description.md`. Never reuse or renumber a number.
 - Write the record with the template below, then add a row to the table in this file. Aim for 150 to 600 words; a small decision is shorter.
 - The title is the decision stated as a short sentence in sentence case.
 - The `Status` section has a first line `Accepted on <date>.` Other values are `Proposed`, `Rejected` and `Superseded`.
@@ -64,3 +64,4 @@ Records 0001 to 0016 were written on 30 November 2026 from the git history, the 
 | [0015](0015-changes-land-through-branches-and-pull-requests.md) | Work goes on a branch to the public `sipesdev/sipesdev-frontend` repo and lands through a pull request the owner merges; `gh` runs as `sipesdev`. | Accepted |
 | [0016](0016-plans-live-in-the-repo-root-and-are-never-committed.md) | Plans are written to the repo root (`PLAN.md`, `<TOPIC>-PLAN.md`), task briefs and reports to `.claude-plan/`, all gitignored. | Accepted |
 | [0017](0017-decisions-are-recorded-as-numbered-records.md) | Every owner or Claude decision gets a numbered record in `decisions/`, linked from the rule it shapes. | Accepted |
+| [0018](0018-cloudflare-serves-security-txt-and-ai-labyrinth-is-on.md) | Cloudflare serves `/.well-known/security.txt` from a dashboard setting (Expires `2027-12-01T00:00:00Z`) and AI Labyrinth is on; neither has a file in the repo, and `public/.well-known/security.txt` must not be added. | Accepted |
