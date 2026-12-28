@@ -72,9 +72,8 @@ paths:
 - Use `describe` blocks to group related tests by feature or scenario (e.g., "Terminal - initial render", "Terminal - command execution").
 - Each `it` block tests exactly one behavior or assertion.
 - Use descriptive test names that state what is being tested and the expected outcome: `it("executes 'whoami' and displays 'michael'", ...)`.
-- Include a JSDoc comment at the top of each test file explaining what module is under test and the scope of the tests.
 - Use helper functions (e.g., `renderTerminal()`, `getInput()`) to reduce duplication across tests within a file.
-- Use section comment dividers (`// ---`) to visually separate test groups.
+- Add no comments, header blocks or `// ---` dividers. The file path names the module under test, `describe` separates the groups, and the test name says what is expected. A comment is only for a quirk of outside software, such as jsdom or Next.js, or a tool directive. Leave the comments in existing tests until you change those tests ([0020](../../decisions/0020-tests-carry-no-comments.md)).
 
 ## Path Aliases
 
