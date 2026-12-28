@@ -77,5 +77,6 @@ Ask the owner first before any of these:
 - pushing to `main`, or force-pushing
 - changing the repository's settings
 - running `wrangler`
-- publishing a post
-- pushing a branch or opening a pull request, unless the task asked for it
+- publishing a post, which includes pushing a branch that carries a draft
+
+Pushing any other branch and opening a pull request need no approval ([0019](../../decisions/0019-agents-open-pull-requests-without-asking.md)).

@@ -3,6 +3,7 @@
 ## Status
 
 Accepted on 30 November 2026.
+Amended by [0019](0019-agents-open-pull-requests-without-asking.md): pushing a branch and opening a pull request no longer need the owner's approval, except for a branch that carries a draft post.
 
 ## Context
 
