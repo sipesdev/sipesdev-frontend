@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   trailingSlash: false,
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
 };
 
 export default nextConfig;
