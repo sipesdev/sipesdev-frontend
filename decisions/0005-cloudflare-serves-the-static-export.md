@@ -3,6 +3,7 @@
 ## Status
 
 Accepted on 8 April 2026.
+Amended by [0021](0021-github-actions-gates-main.md): pull requests get automated checks from a GitHub Actions workflow, and `main` requires them.
 
 ## Context
 

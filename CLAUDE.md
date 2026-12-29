@@ -11,11 +11,12 @@ npm run test:run     # Run all Vitest tests once
 npm run test         # Vitest watch mode
 npm run test:e2e     # Playwright mobile-viewport specs
 npm run test:e2e:ui  # Playwright UI mode
-npm run lint         # ESLint
+npm run lint         # Comment check, then ESLint
+npm run typecheck    # Route types, then tsc --noEmit
 npm run generate:blog  # Compile content/blog/*.md into lib/generated/blog-content.ts
 ```
 
-`dev`, `build`, `test` and `test:run` run `generate:blog` first through `pre*` hooks. `lint` and the e2e scripts have no hook of their own. `test:e2e` still gets the generated file, because Playwright's `webServer` starts `npm run dev` (which runs `predev`) or reuses a dev server that already ran it.
+`dev`, `build`, `typecheck`, `test` and `test:run` run `generate:blog` first through `pre*` hooks. `lint` and the e2e scripts have no hook of their own. `test:e2e` still gets the generated file, because Playwright's `webServer` starts `npm run dev` (which runs `predev`) or reuses a dev server that already ran it.
 
 ## Architecture
 
@@ -67,10 +68,13 @@ public/
   blog/<slug>/          # Post images, referenced as /blog/<slug>/*.jpg
 scripts/
   generate-blog-content.mjs  # Compiles content/blog/*.md into lib/generated/blog-content.ts
+  check-comments.mts         # Fails on new comments; npm run lint runs it
 
 __tests__/              # Vitest tests, mirroring the source tree
 e2e/                    # Playwright mobile-viewport specs and README.md
 decisions/              # Numbered decision records and their README.md index
+.github/                # Checks workflow and pull request template
+.nvmrc                  # Node version, read by CI and Cloudflare
 ```
 
 ## Command System
@@ -138,7 +142,7 @@ Tests that exercise terminal commands must import `@/lib/registerCommands` to po
 
 ## Deployment
 
-`wrangler.toml` serves `./out` as Cloudflare static assets. Cloudflare Workers Builds builds every push to `main` (the build settings live in the Cloudflare dashboard, not in the repo), so merging to `main` publishes the site. The repo has no deploy script and no GitHub Actions workflow, so pull requests get no automated check: run `npm run lint`, `npm run test:run` and `npm run build` locally before opening one. Merging is the owner's step. See [0005](decisions/0005-cloudflare-serves-the-static-export.md).
+`wrangler.toml` serves `./out` as Cloudflare static assets. Cloudflare Workers Builds builds every push to `main` (the build settings live in the Cloudflare dashboard, not in the repo), so merging to `main` publishes the site. The repo has no deploy script. `.github/workflows/checks.yml` runs on every pull request, and `main` requires its jobs `Lint, typecheck and test`, `Static export` and `Mobile viewport` before a merge. Run `npm run lint`, `npm run typecheck`, `npm run test:run` and `npm run build` locally before opening one. Merging is the owner's step. See [0005](decisions/0005-cloudflare-serves-the-static-export.md) and [0021](decisions/0021-github-actions-gates-main.md).
 
 ## Where things are documented
 

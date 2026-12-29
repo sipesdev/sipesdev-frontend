@@ -32,6 +32,10 @@ describe("blog data", () => {
     }
   });
 
+  it.each(POSTS)("$slug has no em or en dashes", ({ body }) => {
+    expect(body).not.toMatch(/[\u2013\u2014]/);
+  });
+
   it("includes the oculink-egpu post with expected body prose", () => {
     const post = getPost("oculink-egpu");
     expect(post).toBeDefined();

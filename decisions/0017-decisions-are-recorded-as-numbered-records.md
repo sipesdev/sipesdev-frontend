@@ -3,6 +3,7 @@
 ## Status
 
 Accepted on 30 November 2026.
+Amended by [0023](0023-choices-go-in-the-pull-request-and-lasting-ones-get-a-record.md): every choice is listed in the pull request and the commit body, and one that someone may reopen later also gets a record.
 
 ## Context
 

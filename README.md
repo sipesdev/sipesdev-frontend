@@ -11,10 +11,11 @@ My personal portfolio website, built with Next.js 16, React 19, and Tailwind CSS
 - **Blog:** Markdown rendered with [react-markdown](https://github.com/remarkjs/react-markdown) + [remark-gfm](https://github.com/remarkjs/remark-gfm)
 - **Testing:** Vitest 4 + React Testing Library + jsdom for unit/component; Playwright for mobile-viewport regression
 - **Language:** TypeScript (strict mode)
+- **CI:** GitHub Actions runs lint, typecheck, tests, the static export and the mobile-viewport specs on every pull request
 
 ## Getting Started
 
-Requires **Node 20.9+** (Next 16).
+Node 24, as pinned in `.nvmrc`; 22.18 is the oldest version that runs `npm run lint`.
 
 ```bash
 npm install
@@ -29,12 +30,13 @@ Open [http://localhost:3000](http://localhost:3000) to view the terminal.
 |------------------------|---------------------------------------------------|
 | `npm run dev`          | Start development server                          |
 | `npm run build`        | Static export build to `out/`                     |
-| `npm run lint`         | Run ESLint                                         |
+| `npm run lint`         | Fail on new comments, then run ESLint              |
+| `npm run typecheck`    | Generate route types, then `tsc --noEmit`          |
 | `npm run test`         | Run Vitest tests in watch mode                     |
 | `npm run test:run`     | Run all Vitest tests once                          |
 | `npm run test:e2e`     | Run Playwright mobile-viewport specs               |
 | `npm run test:e2e:ui`  | Playwright UI mode for iterating on a failing spec |
-| `npm run generate:blog`| Compile `content/blog/*.md` → `lib/generated/blog-content.ts` (runs automatically before `dev`/`build`/`test`) |
+| `npm run generate:blog`| Compile `content/blog/*.md` → `lib/generated/blog-content.ts` (runs automatically before `dev`/`build`/`typecheck`/`test`) |
 
 ## Project Structure
 
@@ -82,8 +84,11 @@ public/
   blog/<slug>/              # Post images
 scripts/
   generate-blog-content.mjs # Compiles the .md bodies into a TS module
+  check-comments.mts        # Fails on new comments (part of npm run lint)
 
 __tests__/                  # Tests mirroring source structure
+.github/                    # Checks workflow and pull request template
+.nvmrc                      # Node version
 ```
 
 ## Command System
