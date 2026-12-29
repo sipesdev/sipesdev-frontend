@@ -23,9 +23,9 @@ export interface Project {
 export interface Post {
   slug: string;
   title: string;
-  date: string; // ISO date, e.g. "2026-07-06"
+  date: string;
   summary: string;
   tags: string[];
-  hero: string; // root-relative path, e.g. "/blog/oculink-egpu/hero.jpg"
-  body: string; // raw markdown, the POST_BODIES entry generated from content/blog/<slug>.md
+  hero: string;
+  body: string;
 }

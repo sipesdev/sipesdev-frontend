@@ -1,17 +1,3 @@
-/**
- * Tests for all output components used by the terminal.
- *
- * Each output component is rendered in isolation and asserted against the
- * real data from lib/constants.ts. No mocking of data -- we test with the
- * actual content the user will see in production.
- *
- * Components that depend on the command registry (HelpOutput) require
- * the side-effect import of "@/lib/registerCommands" to populate the map.
- *
- * next/image is mocked as a plain <img> for the AboutOutput component.
- */
-
-// Side-effect import: populates the command registry for HelpOutput
 import "@/lib/registerCommands";
 
 import { render, screen } from "@testing-library/react";
@@ -23,9 +9,6 @@ import { ContactOutput } from "@/components/output/ContactOutput";
 import { SkillsOutput } from "@/components/output/SkillsOutput";
 import { ASCII_BANNER, USER, LINKS, PROJECTS, SKILLS } from "@/lib/constants";
 
-// ---------------------------------------------------------------------------
-// Mock next/image -- Next.js image component is not available in jsdom.
-// ---------------------------------------------------------------------------
 vi.mock("next/image", () => ({
   __esModule: true,
   default: (props: Record<string, unknown>) => {
@@ -33,23 +16,18 @@ vi.mock("next/image", () => ({
   },
 }));
 
-// ===========================================================================
-// WelcomeBanner
-// ===========================================================================
 describe("WelcomeBanner", () => {
   it("renders the ASCII banner art in a <pre> element", () => {
     render(<WelcomeBanner />);
 
     const preElement = document.querySelector("pre");
     expect(preElement).not.toBeNull();
-    // The pre should contain the ASCII art text content
     expect(preElement!.textContent).toContain(ASCII_BANNER);
   });
 
   it("renders the 'Welcome!' greeting with the user name", () => {
     render(<WelcomeBanner />);
 
-    // The component renders: "Welcome! I'm {USER.name}. {USER.bio}"
     expect(screen.getByText(/Welcome!/)).toBeInTheDocument();
   });
 
@@ -79,7 +57,6 @@ describe("WelcomeBanner", () => {
   it("does not render suggestion buttons when onCommand prop is omitted", () => {
     render(<WelcomeBanner />);
 
-    // Without onCommand, no buttons should be rendered
     expect(screen.queryAllByRole("button")).toHaveLength(0);
   });
 
@@ -95,9 +72,6 @@ describe("WelcomeBanner", () => {
   });
 });
 
-// ===========================================================================
-// HelpOutput
-// ===========================================================================
 describe("HelpOutput", () => {
   it("renders the 'Available commands:' heading", () => {
     render(<HelpOutput />);
@@ -133,7 +107,6 @@ describe("HelpOutput", () => {
   it("renders descriptions for each command", () => {
     render(<HelpOutput />);
 
-    // Spot-check a few descriptions from registerCommands.tsx
     expect(screen.getByText(/Show available commands/)).toBeInTheDocument();
     expect(screen.getByText(/Learn about me/)).toBeInTheDocument();
     expect(screen.getByText(/View my projects/)).toBeInTheDocument();
@@ -142,14 +115,10 @@ describe("HelpOutput", () => {
   it("renders usage hints for commands that have them", () => {
     render(<HelpOutput />);
 
-    // 'echo' has usage: "echo <text>"
     expect(screen.getByText(/echo <text>/)).toBeInTheDocument();
   });
 });
 
-// ===========================================================================
-// AboutOutput
-// ===========================================================================
 describe("AboutOutput", () => {
   it("renders the user name from constants", () => {
     render(<AboutOutput />);
@@ -198,9 +167,6 @@ describe("AboutOutput", () => {
   });
 });
 
-// ===========================================================================
-// ProjectsOutput
-// ===========================================================================
 describe("ProjectsOutput", () => {
   it("renders the 'Projects' heading", () => {
     render(<ProjectsOutput />);
@@ -238,7 +204,6 @@ describe("ProjectsOutput", () => {
   it("renders language tags for each project", () => {
     render(<ProjectsOutput />);
 
-    // Each project's languages are joined with ", "
     for (const project of PROJECTS) {
       const languageString = project.languages.join(", ");
       expect(screen.getByText(languageString)).toBeInTheDocument();
@@ -254,9 +219,6 @@ describe("ProjectsOutput", () => {
   });
 });
 
-// ===========================================================================
-// ContactOutput
-// ===========================================================================
 describe("ContactOutput", () => {
   it("renders the 'Contact' heading", () => {
     render(<ContactOutput />);
@@ -319,9 +281,6 @@ describe("ContactOutput", () => {
   });
 });
 
-// ===========================================================================
-// SkillsOutput
-// ===========================================================================
 describe("SkillsOutput", () => {
   it("renders the 'Skills' heading", () => {
     render(<SkillsOutput />);
@@ -365,7 +324,6 @@ describe("SkillsOutput", () => {
   it("renders pipe separators between skills within a category", () => {
     const { container } = render(<SkillsOutput />);
 
-    // The SkillsOutput component renders " | " as separators
     expect(container.textContent).toContain("|");
   });
 });

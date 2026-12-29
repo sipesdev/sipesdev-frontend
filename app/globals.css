@@ -1,25 +1,23 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Matte Black — one ramp: #121212 background up through #1e1e1e surfaces,
-     #bebebe text, #e68e0d orange accent. Semantic role tokens (mb-*). */
-  --color-mb-bg: #121212; /* page background */
-  --color-mb-bar: #1a1a1a; /* deep surface / prompt bar */
-  --color-mb-surface0: #1e1e1e; /* surfaces, badges */
-  --color-mb-surface1: #2a2a2a; /* elevated surfaces, borders */
-  --color-mb-surface2: #3a3a3a; /* dividers */
-  --color-mb-overlay0: #565658; /* faint separators */
-  --color-mb-overlay1: #6e6e70; /* muted labels */
-  --color-mb-subtext0: #8a8a8d; /* secondary text */
-  --color-mb-subtext1: #a8a8aa; /* secondary text (brighter) */
-  --color-mb-text: #bebebe; /* body text */
-  --color-mb-bright: #eaeaea; /* emphasized text */
-  --color-mb-accent: #e68e0d; /* orange — headings, prompt, success */
-  --color-mb-accent2: #f59e0b; /* lighter orange — labels, highlights */
-  --color-mb-blue: #7aa2f7; /* links */
-  --color-mb-blue-bright: #a9c1ff; /* link hover */
-  --color-mb-magenta: #c678dd; /* rare accent */
-  --color-mb-danger: #b91c1c; /* errors */
+  --color-mb-bg: #121212;
+  --color-mb-bar: #1a1a1a;
+  --color-mb-surface0: #1e1e1e;
+  --color-mb-surface1: #2a2a2a;
+  --color-mb-surface2: #3a3a3a;
+  --color-mb-overlay0: #565658;
+  --color-mb-overlay1: #6e6e70;
+  --color-mb-subtext0: #8a8a8d;
+  --color-mb-subtext1: #a8a8aa;
+  --color-mb-text: #bebebe;
+  --color-mb-bright: #eaeaea;
+  --color-mb-accent: #e68e0d;
+  --color-mb-accent2: #f59e0b;
+  --color-mb-blue: #7aa2f7;
+  --color-mb-blue-bright: #a9c1ff;
+  --color-mb-magenta: #c678dd;
+  --color-mb-danger: #b91c1c;
 
   --font-mono: var(--font-jetbrains), monospace;
 }

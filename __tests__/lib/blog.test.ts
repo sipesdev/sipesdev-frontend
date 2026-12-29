@@ -1,8 +1,3 @@
-/**
- * Tests for lib/blog.ts — the POSTS metadata registry and getPost() lookup.
- * Also proves the post bodies come from the generated POST_BODIES module
- * (lib/generated/blog-content.ts, built from content/blog/*.md) as real content.
- */
 import { POSTS, getPost, formatDate } from "@/lib/blog";
 
 describe("blog data", () => {

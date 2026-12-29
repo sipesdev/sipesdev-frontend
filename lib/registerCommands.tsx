@@ -128,8 +128,6 @@ registerCommand({
   ),
 });
 
-// These are handled specially in Terminal.tsx but registered here
-// so they appear in the help output
 registerCommand({
   name: "clear",
   description: "Clear the terminal",

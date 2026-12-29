@@ -6,7 +6,6 @@ import { SITE_URL } from "@/lib/constants";
 import { PostBody } from "@/components/output/PostBody";
 import { CopyLinkButton } from "@/components/blog/CopyLinkButton";
 
-// Pre-render one static HTML page per post (required for `output: export`).
 export function generateStaticParams() {
   return POSTS.map((post) => ({ slug: post.slug }));
 }

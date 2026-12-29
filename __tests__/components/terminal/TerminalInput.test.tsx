@@ -1,17 +1,3 @@
-/**
- * Unit tests for the TerminalInput component at components/terminal/TerminalInput.tsx.
- *
- * TerminalInput is a controlled input with forwardRef that handles complex keyboard
- * interactions: command submission on Enter, command history navigation via ArrowUp/
- * ArrowDown, tab-completion of registered commands, Ctrl+L to clear, and Ctrl+C to
- * cancel current input.
- *
- * The command registry must be populated (via side-effect import of registerCommands)
- * for tab-completion tests to work, since the component calls getMatchingCommands()
- * from lib/commands.ts internally.
- */
-
-// Side-effect import: populates the global command registry for tab-completion tests
 import "@/lib/registerCommands";
 
 import { fireEvent, render, screen } from "@testing-library/react";
@@ -19,14 +5,6 @@ import userEvent from "@testing-library/user-event";
 import { TerminalInput } from "@/components/terminal/TerminalInput";
 import { createRef } from "react";
 
-// ---------------------------------------------------------------------------
-// Default props factory
-// ---------------------------------------------------------------------------
-
-/**
- * Creates a default set of props for TerminalInput using vi.fn() mocks.
- * Each test can override individual props as needed.
- */
 function createDefaultProps(overrides: Partial<Parameters<typeof TerminalInput>[0]> = {}) {
   return {
     onSubmit: vi.fn(),
@@ -38,10 +16,6 @@ function createDefaultProps(overrides: Partial<Parameters<typeof TerminalInput>[
   };
 }
 
-/**
- * Helper to render TerminalInput with sensible defaults and return
- * the user-event instance alongside the props for assertion.
- */
 function renderInput(overrides: Partial<Parameters<typeof TerminalInput>[0]> = {}) {
   const props = createDefaultProps(overrides);
   const user = userEvent.setup();
@@ -49,16 +23,10 @@ function renderInput(overrides: Partial<Parameters<typeof TerminalInput>[0]> = {
   return { user, props, ...result };
 }
 
-/**
- * Convenience accessor for the input element by its aria-label.
- */
 function getInput(): HTMLInputElement {
   return screen.getByLabelText("Terminal command input") as HTMLInputElement;
 }
 
-// ---------------------------------------------------------------------------
-// Rendering
-// ---------------------------------------------------------------------------
 describe("TerminalInput - rendering", () => {
   it("renders an input element with aria-label 'Terminal command input'", () => {
     renderInput();
@@ -71,11 +39,10 @@ describe("TerminalInput - rendering", () => {
   it("renders the PromptPrefix component (michael@sipes.dev:~$)", () => {
     const { container } = renderInput();
 
-    // PromptPrefix renders USER.shortName and USER.hostname as separate spans
     expect(screen.getByText("michael")).toBeInTheDocument();
     expect(screen.getByText("sipes.dev")).toBeInTheDocument();
 
-    // RTL normalizes whitespace, so verify ":~$ " via the DOM directly
+    // Testing Library: getByText collapses whitespace, so the prompt is read from the DOM.
     const promptPrefix = container.querySelector("[aria-hidden='true']");
     expect(promptPrefix).not.toBeNull();
     const suffixSpan = promptPrefix!.children[3] as HTMLElement;
@@ -86,16 +53,11 @@ describe("TerminalInput - rendering", () => {
     renderInput();
 
     const input = getInput();
-    // React's autoFocus prop causes the input to receive focus on mount.
-    // In jsdom with React 19, this is handled programmatically rather than
-    // via an HTML attribute, so we verify the input has focus.
+    // React: autoFocus focuses the input on mount and writes no attribute.
     expect(input).toHaveFocus();
   });
 });
 
-// ---------------------------------------------------------------------------
-// Enter key - submission
-// ---------------------------------------------------------------------------
 describe("TerminalInput - Enter key submission", () => {
   it("calls onSubmit with the typed text when Enter is pressed", async () => {
     const { user, props } = renderInput();
@@ -137,8 +99,6 @@ describe("TerminalInput - Enter key submission", () => {
 
     await user.click(input);
     await user.type(input, "ec");
-    // Ghost text suggests "ho" (full match: "echo"), but Enter must submit
-    // exactly what the user typed, not the ghost suggestion.
     await user.keyboard("{Enter}");
 
     expect(props.onSubmit).toHaveBeenCalledTimes(1);
@@ -146,9 +106,6 @@ describe("TerminalInput - Enter key submission", () => {
   });
 });
 
-// ---------------------------------------------------------------------------
-// ArrowUp - history navigation backward
-// ---------------------------------------------------------------------------
 describe("TerminalInput - ArrowUp history navigation", () => {
   it("navigates to the last command in history when ArrowUp is pressed", async () => {
     const { user, props } = renderInput({
@@ -160,7 +117,6 @@ describe("TerminalInput - ArrowUp history navigation", () => {
     await user.click(input);
     await user.keyboard("{ArrowUp}");
 
-    // Should navigate to the last item (index 1 = "about")
     expect(props.onHistoryIndexChange).toHaveBeenCalledWith(1);
     expect(input.value).toBe("about");
   });
@@ -175,7 +131,6 @@ describe("TerminalInput - ArrowUp history navigation", () => {
     await user.click(input);
     await user.keyboard("{ArrowUp}");
 
-    // historyIndex was 1, so next ArrowUp should go to Math.max(0, 1-1) = 0
     expect(props.onHistoryIndexChange).toHaveBeenCalledWith(0);
     expect(input.value).toBe("help");
   });
@@ -194,9 +149,6 @@ describe("TerminalInput - ArrowUp history navigation", () => {
   });
 });
 
-// ---------------------------------------------------------------------------
-// ArrowDown - history navigation forward
-// ---------------------------------------------------------------------------
 describe("TerminalInput - ArrowDown history navigation", () => {
   it("navigates forward through history when ArrowDown is pressed", async () => {
     const { user, props } = renderInput({
@@ -208,7 +160,6 @@ describe("TerminalInput - ArrowDown history navigation", () => {
     await user.click(input);
     await user.keyboard("{ArrowDown}");
 
-    // historyIndex was 0, so ArrowDown should go to 1
     expect(props.onHistoryIndexChange).toHaveBeenCalledWith(1);
     expect(input.value).toBe("about");
   });
@@ -223,7 +174,6 @@ describe("TerminalInput - ArrowDown history navigation", () => {
     await user.click(input);
     await user.keyboard("{ArrowDown}");
 
-    // historyIndex was 1 (last item), newIndex would be 2 >= length(2), so reset
     expect(props.onHistoryIndexChange).toHaveBeenCalledWith(-1);
     expect(input.value).toBe("");
   });
@@ -242,9 +192,6 @@ describe("TerminalInput - ArrowDown history navigation", () => {
   });
 });
 
-// ---------------------------------------------------------------------------
-// Tab - autocomplete
-// ---------------------------------------------------------------------------
 describe("TerminalInput - Tab autocomplete", () => {
   it("completes a partial command on Tab press (e.g., 'he' -> 'help')", async () => {
     const { user } = renderInput();
@@ -265,9 +212,6 @@ describe("TerminalInput - Tab autocomplete", () => {
     await user.type(input, "h");
     await user.keyboard("{Tab}");
 
-    // 'h' matches 'help' and 'history' (sorted alphabetically).
-    // With 2+ matches, Tab opens a menu and leaves the input value unchanged
-    // (still showing the user's typed prefix). The first match is highlighted.
     expect(input.value).toBe("h");
     let selectedItem = document.querySelector("[data-testid='menu-item'][data-selected='true']");
     expect(selectedItem).not.toBeNull();
@@ -275,8 +219,6 @@ describe("TerminalInput - Tab autocomplete", () => {
 
     await user.keyboard("{Tab}");
 
-    // Second Tab should cycle the highlight to the next match (history),
-    // again without modifying input.value.
     expect(input.value).toBe("h");
     selectedItem = document.querySelector("[data-testid='menu-item'][data-selected='true']");
     expect(selectedItem).not.toBeNull();
@@ -305,9 +247,6 @@ describe("TerminalInput - Tab autocomplete", () => {
   });
 });
 
-// ---------------------------------------------------------------------------
-// Ctrl+L - clear
-// ---------------------------------------------------------------------------
 describe("TerminalInput - Ctrl+L clear", () => {
   it("calls onClear when Ctrl+L is pressed", async () => {
     const { user, props } = renderInput();
@@ -320,9 +259,6 @@ describe("TerminalInput - Ctrl+L clear", () => {
   });
 });
 
-// ---------------------------------------------------------------------------
-// Ctrl+C - cancel
-// ---------------------------------------------------------------------------
 describe("TerminalInput - Ctrl+C cancel", () => {
   it("clears the input text when Ctrl+C is pressed", async () => {
     const { user } = renderInput();
@@ -336,9 +272,6 @@ describe("TerminalInput - Ctrl+C cancel", () => {
   });
 });
 
-// ---------------------------------------------------------------------------
-// Ref forwarding
-// ---------------------------------------------------------------------------
 describe("TerminalInput - ref forwarding", () => {
   it("forwards ref to the underlying input element", () => {
     const ref = createRef<HTMLInputElement>();
@@ -351,15 +284,6 @@ describe("TerminalInput - ref forwarding", () => {
   });
 });
 
-// ---------------------------------------------------------------------------
-// Ghost text suggestion
-//
-// The ghost text is a ZSH-style inline suffix rendered immediately after the
-// user's typed prefix. It shows the completion of the alphabetically first
-// matching registered command. It is purely visual and hidden from assistive
-// technology (aria-hidden="true"). It is suppressed in a number of scenarios
-// detailed by the tests below.
-// ---------------------------------------------------------------------------
 describe("TerminalInput - ghost text suggestion", () => {
   it("renders ghost text suffix matching the alphabetically first command when typing a unique prefix", async () => {
     const { user } = renderInput();
@@ -368,7 +292,6 @@ describe("TerminalInput - ghost text suggestion", () => {
     await user.click(input);
     await user.type(input, "ec");
 
-    // Only 'echo' matches. The ghost should be the suffix 'ho'.
     const ghost = screen.getByTestId("ghost-suffix");
     expect(ghost).toBeInTheDocument();
     expect(ghost.textContent).toBe("ho");
@@ -381,8 +304,6 @@ describe("TerminalInput - ghost text suggestion", () => {
     await user.click(input);
     await user.type(input, "h");
 
-    // 'h' matches 'help' and 'history'. 'help' sorts first, so the ghost
-    // suffix is 'elp'.
     const ghost = screen.getByTestId("ghost-suffix");
     expect(ghost).toBeInTheDocument();
     expect(ghost.textContent).toBe("elp");
@@ -421,7 +342,6 @@ describe("TerminalInput - ghost text suggestion", () => {
     await user.click(input);
     await user.type(input, "He");
 
-    // Mixed-case suppression rule: any uppercase letter disables the ghost.
     expect(screen.queryByTestId("ghost-suffix")).toBeNull();
   });
 
@@ -432,7 +352,6 @@ describe("TerminalInput - ghost text suggestion", () => {
     await user.click(input);
     await user.type(input, "echo hello");
 
-    // Autocomplete only applies to the command name itself, not arguments.
     expect(screen.queryByTestId("ghost-suffix")).toBeNull();
   });
 
@@ -443,12 +362,10 @@ describe("TerminalInput - ghost text suggestion", () => {
     await user.click(input);
     await user.type(input, "h");
 
-    // Ghost visible before Tab.
     expect(screen.getByTestId("ghost-suffix")).toBeInTheDocument();
 
     await user.keyboard("{Tab}");
 
-    // After Tab opens the menu, the ghost is hidden to avoid conflicting UI.
     expect(screen.getByTestId("autocomplete-menu")).toBeInTheDocument();
     expect(screen.queryByTestId("ghost-suffix")).toBeNull();
   });
@@ -462,12 +379,9 @@ describe("TerminalInput - ghost text suggestion", () => {
 
     expect(screen.getByTestId("ghost-suffix")).toBeInTheDocument();
 
-    // Move the cursor back one position; ghost should disappear because it
-    // only shows when the cursor is at the end of the input.
     await user.keyboard("{ArrowLeft}");
     expect(screen.queryByTestId("ghost-suffix")).toBeNull();
 
-    // Return to the end; ghost should reappear.
     await user.keyboard("{End}");
     expect(screen.getByTestId("ghost-suffix")).toBeInTheDocument();
   });
@@ -484,13 +398,6 @@ describe("TerminalInput - ghost text suggestion", () => {
   });
 });
 
-// ---------------------------------------------------------------------------
-// Right Arrow accepts ghost suggestion
-//
-// When the ghost is showing and the caret is at the end, the Right Arrow key
-// accepts the suggestion by replacing the input value with the canonical
-// lowercase command name. Otherwise, default caret behavior applies.
-// ---------------------------------------------------------------------------
 describe("TerminalInput - Right Arrow accepts ghost", () => {
   it("accepts the ghost suggestion and replaces input with the canonical command name", async () => {
     const { user } = renderInput();
@@ -530,8 +437,6 @@ describe("TerminalInput - Right Arrow accepts ghost", () => {
 
     await user.click(input);
     await user.type(input, "ec");
-    // Move cursor off the end; now a Right Arrow should simply move the
-    // caret back to the end rather than accept the ghost suggestion.
     await user.keyboard("{ArrowLeft}");
     await user.keyboard("{ArrowRight}");
 
@@ -553,13 +458,6 @@ describe("TerminalInput - Right Arrow accepts ghost", () => {
   });
 });
 
-// ---------------------------------------------------------------------------
-// Tab opens autocomplete menu
-//
-// With 2+ matches, Tab opens a menu of candidates. With exactly 1 match,
-// Tab completes inline without opening a menu. With 0 matches or empty input,
-// Tab is a no-op (already covered in the earlier Tab autocomplete section).
-// ---------------------------------------------------------------------------
 describe("TerminalInput - Tab opens autocomplete menu", () => {
   it("does not change the input value when Tab is pressed with multiple matches", async () => {
     const { user } = renderInput();
@@ -569,8 +467,6 @@ describe("TerminalInput - Tab opens autocomplete menu", () => {
     await user.type(input, "h");
     await user.keyboard("{Tab}");
 
-    // The user's typed prefix should remain — the menu is the UI, not the
-    // value.
     expect(input.value).toBe("h");
   });
 
@@ -658,9 +554,6 @@ describe("TerminalInput - Tab opens autocomplete menu", () => {
   });
 });
 
-// ---------------------------------------------------------------------------
-// Menu navigation via Tab and Shift+Tab
-// ---------------------------------------------------------------------------
 describe("TerminalInput - menu navigation via Tab", () => {
   it("moves the highlight to the next item when Tab is pressed while menu is open", async () => {
     const { user } = renderInput();
@@ -668,8 +561,8 @@ describe("TerminalInput - menu navigation via Tab", () => {
 
     await user.click(input);
     await user.type(input, "h");
-    await user.keyboard("{Tab}"); // Opens menu, 'help' highlighted.
-    await user.keyboard("{Tab}"); // Moves to 'history'.
+    await user.keyboard("{Tab}");
+    await user.keyboard("{Tab}");
 
     const selected = document.querySelector("[data-testid='menu-item'][data-selected='true']");
     expect(selected).not.toBeNull();
@@ -682,9 +575,9 @@ describe("TerminalInput - menu navigation via Tab", () => {
 
     await user.click(input);
     await user.type(input, "h");
-    await user.keyboard("{Tab}"); // help
-    await user.keyboard("{Tab}"); // history
-    await user.keyboard("{Tab}"); // wraps to help
+    await user.keyboard("{Tab}");
+    await user.keyboard("{Tab}");
+    await user.keyboard("{Tab}");
 
     const selected = document.querySelector("[data-testid='menu-item'][data-selected='true']");
     expect(selected).not.toBeNull();
@@ -697,9 +590,9 @@ describe("TerminalInput - menu navigation via Tab", () => {
 
     await user.click(input);
     await user.type(input, "h");
-    await user.keyboard("{Tab}"); // help
-    await user.keyboard("{Tab}"); // history
-    await user.keyboard("{Shift>}{Tab}{/Shift}"); // back to help
+    await user.keyboard("{Tab}");
+    await user.keyboard("{Tab}");
+    await user.keyboard("{Shift>}{Tab}{/Shift}");
 
     const selected = document.querySelector("[data-testid='menu-item'][data-selected='true']");
     expect(selected).not.toBeNull();
@@ -712,8 +605,8 @@ describe("TerminalInput - menu navigation via Tab", () => {
 
     await user.click(input);
     await user.type(input, "h");
-    await user.keyboard("{Tab}"); // help
-    await user.keyboard("{Shift>}{Tab}{/Shift}"); // wraps to history
+    await user.keyboard("{Tab}");
+    await user.keyboard("{Shift>}{Tab}{/Shift}");
 
     const selected = document.querySelector("[data-testid='menu-item'][data-selected='true']");
     expect(selected).not.toBeNull();
@@ -721,9 +614,6 @@ describe("TerminalInput - menu navigation via Tab", () => {
   });
 });
 
-// ---------------------------------------------------------------------------
-// Menu navigation via arrow keys
-// ---------------------------------------------------------------------------
 describe("TerminalInput - menu navigation via arrow keys", () => {
   it("moves the highlight to the next item on ArrowDown when the menu is open", async () => {
     const { user } = renderInput();
@@ -746,8 +636,8 @@ describe("TerminalInput - menu navigation via arrow keys", () => {
     await user.click(input);
     await user.type(input, "h");
     await user.keyboard("{Tab}");
-    await user.keyboard("{ArrowDown}"); // history
-    await user.keyboard("{ArrowUp}"); // back to help
+    await user.keyboard("{ArrowDown}");
+    await user.keyboard("{ArrowUp}");
 
     const selected = document.querySelector("[data-testid='menu-item'][data-selected='true']");
     expect(selected).not.toBeNull();
@@ -761,8 +651,8 @@ describe("TerminalInput - menu navigation via arrow keys", () => {
     await user.click(input);
     await user.type(input, "h");
     await user.keyboard("{Tab}");
-    await user.keyboard("{ArrowDown}"); // history
-    await user.keyboard("{ArrowDown}"); // wraps to help
+    await user.keyboard("{ArrowDown}");
+    await user.keyboard("{ArrowDown}");
 
     const selected = document.querySelector("[data-testid='menu-item'][data-selected='true']");
     expect(selected).not.toBeNull();
@@ -776,7 +666,7 @@ describe("TerminalInput - menu navigation via arrow keys", () => {
     await user.click(input);
     await user.type(input, "h");
     await user.keyboard("{Tab}");
-    await user.keyboard("{ArrowUp}"); // wraps to history
+    await user.keyboard("{ArrowUp}");
 
     const selected = document.querySelector("[data-testid='menu-item'][data-selected='true']");
     expect(selected).not.toBeNull();
@@ -792,7 +682,7 @@ describe("TerminalInput - menu navigation via arrow keys", () => {
 
     await user.click(input);
     await user.type(input, "h");
-    await user.keyboard("{Tab}"); // Opens menu.
+    await user.keyboard("{Tab}");
     await user.keyboard("{ArrowUp}");
 
     expect(props.onHistoryIndexChange).not.toHaveBeenCalled();
@@ -807,16 +697,13 @@ describe("TerminalInput - menu navigation via arrow keys", () => {
 
     await user.click(input);
     await user.type(input, "h");
-    await user.keyboard("{Tab}"); // Opens menu.
+    await user.keyboard("{Tab}");
     await user.keyboard("{ArrowDown}");
 
     expect(props.onHistoryIndexChange).not.toHaveBeenCalled();
   });
 });
 
-// ---------------------------------------------------------------------------
-// Menu acceptance and dismissal
-// ---------------------------------------------------------------------------
 describe("TerminalInput - menu acceptance and dismissal", () => {
   it("Enter sets the input value to the highlighted command and does not submit", async () => {
     const { user, props } = renderInput();
@@ -824,7 +711,7 @@ describe("TerminalInput - menu acceptance and dismissal", () => {
 
     await user.click(input);
     await user.type(input, "h");
-    await user.keyboard("{Tab}"); // help highlighted
+    await user.keyboard("{Tab}");
     await user.keyboard("{Enter}");
 
     expect(input.value).toBe("help");
@@ -849,9 +736,9 @@ describe("TerminalInput - menu acceptance and dismissal", () => {
 
     await user.click(input);
     await user.type(input, "h");
-    await user.keyboard("{Tab}"); // Opens menu, help highlighted.
-    await user.keyboard("{Enter}"); // Accepts "help" into the input, closes menu.
-    await user.keyboard("{Enter}"); // Submits the input.
+    await user.keyboard("{Tab}");
+    await user.keyboard("{Enter}");
+    await user.keyboard("{Enter}");
 
     expect(props.onSubmit).toHaveBeenCalledTimes(1);
     expect(props.onSubmit).toHaveBeenCalledWith("help");
@@ -871,13 +758,6 @@ describe("TerminalInput - menu acceptance and dismissal", () => {
   });
 });
 
-// ---------------------------------------------------------------------------
-// Menu reactivity to typing
-//
-// The menu must react when the user continues typing while it is open:
-// narrowing to 0 or 1 match closes it, and narrowing while keeping 2+ matches
-// updates the item list and resets the highlight to index 0.
-// ---------------------------------------------------------------------------
 describe("TerminalInput - menu reactivity to typing", () => {
   it("closes the menu when typing narrows matches to zero", async () => {
     const { user } = renderInput();
@@ -885,8 +765,8 @@ describe("TerminalInput - menu reactivity to typing", () => {
 
     await user.click(input);
     await user.type(input, "h");
-    await user.keyboard("{Tab}"); // Open menu with help, history.
-    await user.type(input, "z"); // "hz" -> no matches.
+    await user.keyboard("{Tab}");
+    await user.type(input, "z");
 
     expect(screen.queryByTestId("autocomplete-menu")).toBeNull();
   });
@@ -897,8 +777,8 @@ describe("TerminalInput - menu reactivity to typing", () => {
 
     await user.click(input);
     await user.type(input, "h");
-    await user.keyboard("{Tab}"); // Open menu with help, history.
-    await user.type(input, "e"); // "he" -> only 'help' matches.
+    await user.keyboard("{Tab}");
+    await user.type(input, "e");
 
     expect(screen.queryByTestId("autocomplete-menu")).toBeNull();
   });
@@ -907,13 +787,11 @@ describe("TerminalInput - menu reactivity to typing", () => {
     const { user } = renderInput();
     const input = getInput();
 
-    // Open the menu on 's' (matches skills, sudo) and advance the highlight.
     await user.click(input);
     await user.type(input, "s");
-    await user.keyboard("{Tab}"); // skills highlighted
-    await user.keyboard("{ArrowDown}"); // sudo highlighted
+    await user.keyboard("{Tab}");
+    await user.keyboard("{ArrowDown}");
 
-    // Clear input so the menu closes, then re-open it.
     await user.keyboard("{Backspace}");
     expect(screen.queryByTestId("autocomplete-menu")).toBeNull();
 
@@ -926,9 +804,6 @@ describe("TerminalInput - menu reactivity to typing", () => {
   });
 });
 
-// ---------------------------------------------------------------------------
-// Menu mouse interaction
-// ---------------------------------------------------------------------------
 describe("TerminalInput - menu mouse interaction", () => {
   it("clicking a menu item sets the input value to that command's name", async () => {
     const { user } = renderInput();
@@ -976,9 +851,6 @@ describe("TerminalInput - menu mouse interaction", () => {
   });
 });
 
-// ---------------------------------------------------------------------------
-// Menu reset on Ctrl+C and Ctrl+L
-// ---------------------------------------------------------------------------
 describe("TerminalInput - menu reset on Ctrl+C and Ctrl+L", () => {
   it("Ctrl+C closes the menu in addition to clearing the input", async () => {
     const { user } = renderInput();

@@ -1,14 +1,3 @@
-/**
- * Data integrity tests for lib/constants.ts.
- *
- * These tests validate the structural correctness and content of all exported
- * constants used throughout the terminal portfolio site. They ensure required
- * fields exist, URLs are properly formatted, and data arrays are non-empty.
- *
- * This is not about testing logic but about guarding against accidental data
- * corruption, missing fields, or malformed URLs that would break the UI.
- */
-
 import {
   USER,
   LINKS,
@@ -19,9 +8,6 @@ import {
   GITHUB_BADGES,
 } from "@/lib/constants";
 
-// ---------------------------------------------------------------------------
-// USER object
-// ---------------------------------------------------------------------------
 describe("USER constant", () => {
   it("has a 'name' field that is a non-empty string", () => {
     expect(typeof USER.name).toBe("string");
@@ -49,9 +35,6 @@ describe("USER constant", () => {
   });
 });
 
-// ---------------------------------------------------------------------------
-// LINKS object
-// ---------------------------------------------------------------------------
 describe("LINKS constant", () => {
   it("has a 'github' URL that starts with 'https://'", () => {
     expect(typeof LINKS.github).toBe("string");
@@ -75,9 +58,6 @@ describe("SITE_URL constant", () => {
   });
 });
 
-// ---------------------------------------------------------------------------
-// PROJECTS array
-// ---------------------------------------------------------------------------
 describe("PROJECTS constant", () => {
   it("is a non-empty array", () => {
     expect(Array.isArray(PROJECTS)).toBe(true);
@@ -111,9 +91,6 @@ describe("PROJECTS constant", () => {
   });
 });
 
-// ---------------------------------------------------------------------------
-// SKILLS object
-// ---------------------------------------------------------------------------
 describe("SKILLS constant", () => {
   it("has at least one category", () => {
     const categories = Object.keys(SKILLS);
@@ -128,9 +105,6 @@ describe("SKILLS constant", () => {
   });
 });
 
-// ---------------------------------------------------------------------------
-// ASCII_BANNER
-// ---------------------------------------------------------------------------
 describe("ASCII_BANNER constant", () => {
   it("is a non-empty string", () => {
     expect(typeof ASCII_BANNER).toBe("string");
@@ -138,9 +112,6 @@ describe("ASCII_BANNER constant", () => {
   });
 });
 
-// ---------------------------------------------------------------------------
-// GITHUB_BADGES
-// ---------------------------------------------------------------------------
 describe("GITHUB_BADGES constant", () => {
   it("is a non-empty array", () => {
     expect(Array.isArray(GITHUB_BADGES)).toBe(true);

@@ -1,7 +1,3 @@
-/**
- * Tests for BlogOutput — the `blog` list view rendered in the terminal.
- * next/link is mocked to a plain anchor (no app-router context in jsdom).
- */
 import type { ReactNode } from "react";
 import { render, screen } from "@testing-library/react";
 import { BlogOutput } from "@/components/output/BlogOutput";

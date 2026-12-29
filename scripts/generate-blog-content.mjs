@@ -1,10 +1,3 @@
-// Compiles every content/blog/<slug>.md into a plain TypeScript module that
-// exports the post bodies as string literals (the POST_BODIES map). Precompiling
-// to a .ts module keeps content loading bundler-agnostic — it resolves the same
-// way in the Next build and in Vitest, with no bundler-specific `.md` loader
-// config to keep in sync. The .md files remain the authoring source of truth.
-//
-// Regenerated automatically via the pre{build,dev,test} npm hooks.
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from "node:fs";
 import { join, basename } from "node:path";
 
