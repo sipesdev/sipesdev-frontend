@@ -71,3 +71,4 @@ Records 0001 to 0016 were written on 30 November 2026 from the git history, the 
 | [0021](0021-github-actions-gates-main.md) | GitHub Actions runs lint, typecheck, tests, the static export and the mobile-viewport specs on Node 24, a ruleset on `main` requires all three jobs, and pushes go over SSH. | Accepted |
 | [0022](0022-no-new-comments.md) | No source file gets a new comment; `npm run lint` checks TypeScript and JavaScript, and old comments stay until their code changes. | Accepted |
 | [0023](0023-choices-go-in-the-pull-request-and-lasting-ones-get-a-record.md) | Every choice is listed in the pull request and the commit body; one that someone may reopen later also gets a record. | Accepted |
+| [0024](0024-dependabot-proposes-monthly-updates.md) | Dependabot checks npm and GitHub Actions monthly, one group each, without npm majors in version updates, and the owner merges its pull requests. | Accepted |

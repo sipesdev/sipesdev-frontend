@@ -6,6 +6,7 @@ How work is done in this repo. Some rules come from the owner's words, some from
 
 - Use npm only. `package-lock.json` is the one lockfile.
 - GitHub Actions workflows use only GitHub's own `actions/*` actions, pinned to major tags ([0021](../../decisions/0021-github-actions-gates-main.md)).
+- Dependabot opens monthly update pull requests (`.github/dependabot.yml`), and the owner merges them ([0024](../../decisions/0024-dependabot-proposes-monthly-updates.md)).
 
 ## Planning
 
