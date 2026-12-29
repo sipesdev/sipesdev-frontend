@@ -4,7 +4,6 @@ import type { Post } from "./types";
 // This is bundler-agnostic — a plain .ts import that works in Turbopack and Vitest.
 import { POST_BODIES } from "./generated/blog-content";
 
-// The posts, newest first.
 export const POSTS: Post[] = [
   {
     slug: "oculink-egpu",
