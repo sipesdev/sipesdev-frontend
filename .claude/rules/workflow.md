@@ -4,7 +4,7 @@ How work is done in this repo. Some rules come from the owner's words, some from
 
 ## Dependencies
 
-- Use npm only. `package-lock.json` is the one lockfile.
+- Use npm only. `package-lock.json` is the one lockfile. Anything that rewrites it runs with npm 11, the version CI uses, for example `npx npm@11 install`, because npm 10 drops its `libc` fields. `npm ci` is fine with either.
 - GitHub Actions workflows use only GitHub's own `actions/*` actions, pinned to major tags ([0021](../../decisions/0021-github-actions-gates-main.md)).
 - Dependabot opens monthly update pull requests (`.github/dependabot.yml`), and the owner merges them ([0024](../../decisions/0024-dependabot-proposes-monthly-updates.md)).
 

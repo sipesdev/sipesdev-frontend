@@ -3,7 +3,7 @@
 ## Status
 
 Accepted on 28 December 2026.
-Supersedes part of [0005](0005-cloudflare-serves-the-static-export.md), [0014](0014-blog-writing-style.md), [0015](0015-changes-land-through-branches-and-pull-requests.md) and [0019](0019-agents-open-pull-requests-without-asking.md).
+Supersedes part of [0005](0005-cloudflare-serves-the-static-export.md), [0013](0013-markdown-bodies-compiled-by-a-pre-hook.md), [0014](0014-blog-writing-style.md), [0015](0015-changes-land-through-branches-and-pull-requests.md) and [0019](0019-agents-open-pull-requests-without-asking.md).
 
 ## Context
 
@@ -19,7 +19,7 @@ A pull request got no automated check. Cloudflare builds only `main`, after the 
 
 ## Decision
 
-`.github/workflows/checks.yml` holds the workflow `Checks`. It runs on every pull request, on every push to `main` and on demand. Its three jobs run in parallel on `ubuntu-24.04`:
+`.github/workflows/checks.yml` holds the workflow `Checks`. It runs on every pull request and on every push to `main`. Its three jobs run in parallel on `ubuntu-24.04`:
 
 | Job | What it does |
 |---|---|
@@ -34,7 +34,7 @@ A pull request got no automated check. Cloudflare builds only `main`, after the 
 - Merging is still the owner's step.
 - Pushes go over SSH, which authenticates as `sipesdev`: `git push git@github.com:sipesdev/sipesdev-frontend.git <branch>`. The token `gh` holds for `sipesdev` has no `workflow` scope, and GitHub rejects a push over HTTPS that changes `.github/workflows/` without it.
 
-This replaces the statements in 0005, 0015 and 0019 that a pull request gets no automated check, the credential helper that 0015 uses to push, and, for dashes in post bodies, the `grep` in 0014 and its statement that no test enforces the rule. The rest of those records stands.
+This replaces the statements in 0005, 0015 and 0019 that a pull request gets no automated check, the credential helper that 0015 uses to push, and, for dashes in post bodies, the `grep` in 0014 and its statement that no test enforces the rule. It also adds `pretypecheck` to the hooks in 0013 that run `generate:blog`. The rest of those records stands.
 
 ## Consequences
 

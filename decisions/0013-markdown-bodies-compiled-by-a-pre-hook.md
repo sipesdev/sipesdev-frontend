@@ -3,6 +3,7 @@
 ## Status
 
 Accepted on 6 July 2026.
+Amended by [0021](0021-github-actions-gates-main.md): a `pretypecheck` hook runs the script too.
 
 ## Context
 
