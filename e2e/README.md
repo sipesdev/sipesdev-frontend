@@ -21,6 +21,8 @@ First-time setup requires the browser binaries:
 npx playwright install chromium webkit
 ```
 
+GitHub Actions runs both projects on every pull request, in the `Mobile viewport` job of `.github/workflows/checks.yml`. Playwright's WebKit build needs Ubuntu libraries and does not launch on Arch Linux, so `iPhone 13` runs on GitHub Actions. On Arch Linux, the local command is `npx playwright test --project="Pixel 7"`.
+
 ## Reproducing mobile bugs on a real device
 
 Emulation catches most viewport issues, but for anything touching touch behavior, real URL-bar chrome, or iOS-specific quirks, test on hardware:

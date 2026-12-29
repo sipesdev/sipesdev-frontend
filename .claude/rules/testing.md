@@ -73,7 +73,7 @@ paths:
 - Each `it` block tests exactly one behavior or assertion.
 - Use descriptive test names that state what is being tested and the expected outcome: `it("executes 'whoami' and displays 'michael'", ...)`.
 - Use helper functions (e.g., `renderTerminal()`, `getInput()`) to reduce duplication across tests within a file.
-- Add no comments, header blocks or `// ---` dividers. The file path names the module under test, `describe` separates the groups, and the test name says what is expected. A comment is only for a quirk of outside software, such as jsdom or Next.js, for a link or a decision record that explains a constraint, or for a tool directive. Leave the comments in existing tests until you change those tests ([0020](../../decisions/0020-tests-carry-no-comments.md)).
+- Add no new comments. See [0022](../../decisions/0022-no-new-comments.md) for what may stay.
 
 ## Path Aliases
 

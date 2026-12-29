@@ -11,10 +11,11 @@ This is a static-export Next.js 16 application with React 19 that renders a term
 - **No API routes.** Do not create files under `app/api/`.
 - **No server-side data fetching.** Do not use `getServerSideProps`, `getStaticProps`, or server actions.
 - **Build-time static generation is fine** (and is how the blog works): `generateStaticParams` enumerates post slugs and `generateMetadata` emits per-page `<head>` tags at `next build`. This runs once during export and bakes the result into static HTML — it is not runtime data fetching.
-- **Markdown bodies are compiled by a pre-hook**, not loaded by a bundler rule. `scripts/generate-blog-content.mjs` turns every `content/blog/*.md` into the gitignored `lib/generated/blog-content.ts` (the `POST_BODIES` map). The `predev`, `prebuild`, `pretest` and `pretest:run` npm hooks run it, and `lib/blog.ts` imports the result. Nothing reads `.md` files at request time, and `next.config.ts` has no `.md` loader rule. See [decision 0013](../../decisions/0013-markdown-bodies-compiled-by-a-pre-hook.md).
+- **Markdown bodies are compiled by a pre-hook**, not loaded by a bundler rule. `scripts/generate-blog-content.mjs` turns every `content/blog/*.md` into the gitignored `lib/generated/blog-content.ts` (the `POST_BODIES` map). The `predev`, `prebuild`, `pretypecheck`, `pretest` and `pretest:run` npm hooks run it, and `lib/blog.ts` imports the result. Nothing reads `.md` files at request time, and `next.config.ts` has no `.md` loader rule. See [decision 0013](../../decisions/0013-markdown-bodies-compiled-by-a-pre-hook.md).
 - `next/image` requires `unoptimized: true` (already configured) because the image optimization API is unavailable in static export.
 - `trailingSlash: false` is set in `next.config.ts`.
 - **Cloudflare serves the export.** `wrangler.toml` points the static assets `directory` at `./out`, and Cloudflare Workers Builds builds every push to `main`, so merging to `main` publishes the site. See [decision 0005](../../decisions/0005-cloudflare-serves-the-static-export.md).
+- **GitHub Actions checks every pull request** (`.github/workflows/checks.yml`). CI and Cloudflare both take the Node version from `.nvmrc`. See [decision 0021](../../decisions/0021-github-actions-gates-main.md).
 
 ## Page Structure
 
@@ -80,11 +81,13 @@ This is a static-export Next.js 16 application with React 19 that renders a term
 | `lib/types.ts`     | TypeScript interfaces: Command, HistoryEntry, Project, Post. |
 | `content/blog/`    | Post bodies as `<slug>.md` files, the source of truth. |
 | `public/blog/<slug>/` | Post images, referenced as `/blog/<slug>/*.jpg`. |
-| `scripts/`         | Build-time scripts (`generate-blog-content.mjs`). |
+| `scripts/`         | `generate-blog-content.mjs` (build step) and `check-comments.mts` (the comment check in `npm run lint`). |
 | `app/fonts/`       | Self-hosted JetBrains Mono and its license.      |
 | `e2e/`             | Playwright mobile-viewport specs.                |
 | `decisions/`       | Numbered decision records, linked from the rules. |
 | `__tests__/`       | Test files mirroring source structure.           |
+| `.github/`         | The `Checks` workflow and the pull request template. |
+| `.nvmrc`           | The Node version.                                |
 
 ## Path Alias
 

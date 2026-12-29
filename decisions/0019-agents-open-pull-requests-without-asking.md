@@ -4,6 +4,7 @@
 
 Accepted on 28 December 2026.
 Supersedes part of [0015](0015-changes-land-through-branches-and-pull-requests.md).
+Amended by [0021](0021-github-actions-gates-main.md): a pull request gets automated checks.
 
 ## Context
 

@@ -3,6 +3,7 @@
 ## Status
 
 Accepted on 30 November 2026.
+Amended by [0021](0021-github-actions-gates-main.md): a test that CI runs checks post bodies for em and en dashes in place of the `grep`. Stock phrasing still needs a read-through.
 
 ## Context
 

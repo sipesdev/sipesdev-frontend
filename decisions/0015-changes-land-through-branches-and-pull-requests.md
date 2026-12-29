@@ -4,6 +4,7 @@
 
 Accepted on 30 November 2026.
 Amended by [0019](0019-agents-open-pull-requests-without-asking.md): pushing a branch and opening a pull request no longer need the owner's approval, except for a branch that carries a draft post.
+Amended by [0021](0021-github-actions-gates-main.md): a pull request gets automated checks that must pass, and pushes go over SSH.
 
 ## Context
 

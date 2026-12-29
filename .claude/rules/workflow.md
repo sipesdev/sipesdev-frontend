@@ -5,6 +5,7 @@ How work is done in this repo. Some rules come from the owner's words, some from
 ## Dependencies
 
 - Use npm only. `package-lock.json` is the one lockfile.
+- GitHub Actions workflows use only GitHub's own `actions/*` actions, pinned to major tags ([0021](../../decisions/0021-github-actions-gates-main.md)).
 
 ## Planning
 
@@ -17,6 +18,7 @@ Run these and read the output:
 
 ```
 npm run lint
+npm run typecheck
 npm run test:run
 npm run build
 ```
@@ -28,13 +30,13 @@ Also run `npm run test:e2e` when the change touches layout, viewport height or t
 - The repo is the public GitHub repository `sipesdev/sipesdev-frontend`, default branch `main` ([0015](../../decisions/0015-changes-land-through-branches-and-pull-requests.md)).
 - Work happens on a branch off `main` and lands on `main` through a pull request that the owner merges. Do not commit straight to `main`. Posts use a `blog/<topic>` branch, the pattern of PR #1's `blog/oculink-rewrite`.
 - Run `gh` as `sipesdev`: `GH_TOKEN=$(gh auth token --user sipesdev) gh ...`. Do not change global `git` or `gh` configuration.
-- Push with a one-off credential helper, so no global configuration changes:
+- Push over SSH, which authenticates as `sipesdev`. The token `gh` holds for that account has no `workflow` scope, and GitHub rejects a push over HTTPS that changes `.github/workflows/` without it:
 
   ```
-  git -c credential.helper= -c 'credential.helper=!f() { test "$1" = get || exit 0; echo username=sipesdev; echo "password=$(gh auth token --user sipesdev)"; }; f' push -u origin <branch>
+  git push git@github.com:sipesdev/sipesdev-frontend.git <branch>
   ```
 
-- The repo has no GitHub Actions workflow, and a pull request gets no automated check, because Cloudflare builds only `main`, after the merge. The local checks under "Before claiming done" are the gate. Run them before opening or updating a pull request.
+- Every pull request runs `.github/workflows/checks.yml`, and `main` takes it only when `Lint, typecheck and test`, `Static export` and `Mobile viewport` pass and the branch is up to date with `main` ([0021](../../decisions/0021-github-actions-gates-main.md)). Run the checks under "Before claiming done" locally first, before opening or updating a pull request.
 - No AI attribution trailers (no `Co-Authored-By` for an assistant) and no session links in commit messages, pull request bodies or comments.
 - Cite another project's issue or pull request as a code span (`` `owner/repo#N` ``), never as a link or a bare reference that GitHub turns into one, so nothing is posted on that project's timeline.
 - The repo is public. Never put anything private in a commit, a doc or a post.
@@ -46,11 +48,7 @@ A post follows the steps in `CLAUDE.md` under "Adding a post". Its style rules a
 - No em dashes and no en dashes in their place. Write a range as "16 to 22". Replace a dash with a comma by default, and with a colon or a sentence break where a comma would run on.
 - Avoid stock AI phrasing: "It's not X, it's Y", "not just X but Y", "X rather than Y" reveals, "Here's the thing", "crucial", "delve", "landscape".
 - A callout label in a blockquote is written `**LABEL:**`, with the colon inside the bold.
-- Before a post is done, this prints nothing:
-
-  ```
-  grep -nP '[\x{2014}\x{2013}]' content/blog/<slug>.md
-  ```
+- `npm run test:run` fails when a post body holds an em or en dash (`__tests__/lib/blog.test.ts`). It passes before a post is done.
 
 ## Deploying
 
@@ -63,11 +61,14 @@ Merging to `main` publishes the site. Cloudflare Workers Builds is connected to 
 
 ## Decisions
 
-When the owner or Claude makes a decision, record it. Add the next numbered file to `decisions/` in the format the existing records use, and add a row to the index in `decisions/README.md`. Link the record from the rule it shapes. See [`decisions/README.md`](../../decisions/README.md) and [0017](../../decisions/0017-decisions-are-recorded-as-numbered-records.md).
+List every choice in the pull request, under `## Decisions`, and in the commit body: what, why and evidence ([0023](../../decisions/0023-choices-go-in-the-pull-request-and-lasting-ones-get-a-record.md)).
+
+A choice that someone may reopen later also gets a record. Add the next numbered file to `decisions/` in the format the existing records use, and add a row to the index in `decisions/README.md`. Link the record from the rule it shapes. See [`decisions/README.md`](../../decisions/README.md) and [0017](../../decisions/0017-decisions-are-recorded-as-numbered-records.md).
 
 ## Source
 
 - No emojis in source files, comments, tests or docs.
+- Add no new comments in any source file, tests included, and leave old ones until the code they describe changes ([0022](../../decisions/0022-no-new-comments.md)). A comment may stay when it starts with the outside software that forces the code (`jsdom: ...`), links to a page, cites a record in `decisions/`, or is a license header or a tool directive. `npm run lint` checks TypeScript and JavaScript; the rule also covers CSS, YAML and the rest.
 
 ## Before acting
 

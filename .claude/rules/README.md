@@ -19,6 +19,8 @@ Claude Code loads every `.md` file in this folder as project memory. A file with
 - One palette. Colors come from the `mb-*` tokens in `app/globals.css`, never from hex values in components ([0011](../../decisions/0011-matte-black-palette-replaces-catppuccin.md)).
 - Full-height containers use `h-dvh`, never `h-screen` ([0007](../../decisions/0007-dynamic-viewport-heights.md)).
 - The `.md` file is the source of a blog post. The generated module is never edited ([0013](../../decisions/0013-markdown-bodies-compiled-by-a-pre-hook.md)).
+- No new comments in any source file ([0022](../../decisions/0022-no-new-comments.md)).
+- `main` takes a change only through a pull request whose checks pass ([0021](../../decisions/0021-github-actions-gates-main.md)).
 - The repo is public. Nothing private goes into a commit, a doc or a post ([0015](../../decisions/0015-changes-land-through-branches-and-pull-requests.md)).
 
 ## Reading order for a new task
