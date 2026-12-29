@@ -6,7 +6,7 @@ import { join } from "node:path";
 import type { KeepList, Source } from "@/scripts/check-comments.mts";
 import { changedSources, git, newComments } from "@/scripts/check-comments.mts";
 
-const KEEP: KeepList = { software: ["iOS", "jsdom"], decisions: ["0007"] };
+const KEEP: KeepList = { software: ["iOS", "jsdom", "next"], decisions: ["0007"] };
 
 function file(
   text: string,
@@ -303,6 +303,7 @@ describe("what may stay", () => {
     "// Wait a frame, because iOS is slow.",
     "// iOS",
     "// IMPORTANT: do not remove.",
+    "// Next: update the history list.",
   ])("reports %s", (comment) => {
     expect(found("", `${comment}\nconst a = 1;\n`)).toHaveLength(1);
   });
