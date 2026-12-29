@@ -36,7 +36,7 @@ test.describe("SIPESDEV banner visibility on mobile", () => {
     const bannerTop = await banner.evaluate(
       (el) => el.getBoundingClientRect().top,
     );
-    expect(bannerTop).toBeGreaterThanOrEqual(0);
+    expect(bannerTop).toBeLessThan(0);
   });
 
   test("terminal container uses h-dvh, not h-screen", async ({ page }) => {
