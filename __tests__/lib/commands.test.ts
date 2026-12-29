@@ -219,7 +219,7 @@ describe("getMatchingCommands()", () => {
     expect(matches).toEqual(sorted);
   });
 
-  it("returns an empty array for empty string (everything starts with empty)", () => {
+  it("returns every command for an empty string", () => {
     const matches = getMatchingCommands("");
     expect(matches.length).toBe(getCommandNames().length);
   });

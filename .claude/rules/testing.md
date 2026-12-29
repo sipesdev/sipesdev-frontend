@@ -66,6 +66,7 @@ paths:
   });
   ```
 - Do not mock the command registry, `executeCommand`, or `registerCommand` unless explicitly testing in isolation. Prefer integration-style tests that exercise the real registry.
+- Tests of output components use the real data from `lib/constants.ts` and never mock it.
 
 ## Test Structure & Style
 

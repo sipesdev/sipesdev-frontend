@@ -184,18 +184,16 @@ describe("Terminal - focus management", () => {
 });
 
 describe("Terminal - empty input", () => {
-  it("does not add a history entry when submitting empty input", async () => {
+  it("shows nothing new when submitting empty input", async () => {
     const { user } = renderTerminal();
     const input = getInput();
-
-    const historyBefore = document.querySelectorAll("[aria-live='polite']").length;
+    const log = screen.getByRole("log");
+    const textBefore = log.textContent;
 
     await user.click(input);
     await user.keyboard("{Enter}");
 
-    const historyAfter = document.querySelectorAll("[aria-live='polite']").length;
-
-    expect(screen.queryByText(/command not found/)).not.toBeInTheDocument();
+    expect(log.textContent).toBe(textBefore);
   });
 });
 
