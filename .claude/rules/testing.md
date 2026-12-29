@@ -73,7 +73,7 @@ paths:
 - Each `it` block tests exactly one behavior or assertion.
 - Use descriptive test names that state what is being tested and the expected outcome: `it("executes 'whoami' and displays 'michael'", ...)`.
 - Use helper functions (e.g., `renderTerminal()`, `getInput()`) to reduce duplication across tests within a file.
-- Add no new comments. See [0022](../../decisions/0022-no-new-comments.md) for what may stay.
+- Write no comments. See [0025](../../decisions/0025-no-comments-in-the-source.md) for what may stay.
 
 ## Path Aliases
 
@@ -87,7 +87,7 @@ paths:
 
 Playwright lives in `e2e/` and is scoped narrowly: catching layout bugs that jsdom cannot reproduce. Why: [0008](../../decisions/0008-playwright-only-for-mobile-viewport-regressions.md). **Do not migrate existing Vitest tests to Playwright**. Vitest + RTL remains the primary runner for unit and component tests.
 
-- **Config**: `playwright.config.ts` at the project root. `webServer` auto-boots `npm run dev` and reuses an existing dev server locally.
+- **Config**: `playwright.config.ts` at the project root. `webServer` auto-boots `npm run dev` and reuses an existing dev server locally. `test:e2e` has no `pre*` hook of its own, so the generated blog module comes from `predev`.
 - **Projects**: `Pixel 7` (Chromium mobile) and `iPhone 13` (WebKit mobile). No desktop projects — regressions at desktop sizes belong in Vitest.
 - **Specs**: `e2e/*.spec.ts`. The Vitest `exclude` pattern in `vitest.config.mts` keeps `e2e/**` out of the Vitest runner.
 - **Running**:

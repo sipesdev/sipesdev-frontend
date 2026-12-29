@@ -3,6 +3,7 @@
 ## Status
 
 Accepted on 28 December 2026.
+Superseded by [0025](0025-no-comments-in-the-source.md).
 Supersedes part of [0020](0020-tests-carry-no-comments.md).
 
 ## Context

@@ -1,6 +1,6 @@
 # Project rules
 
-Claude Code loads every `.md` file in this folder as project memory. A file with a `paths:` list in its frontmatter loads only when Claude reads or edits a file that matches one of the globs. A file without `paths:` loads in every session. The project overview and commands are in [`CLAUDE.md`](../../CLAUDE.md). The reasons behind the rules are in [`decisions/`](../../decisions/README.md), one record per decision.
+Claude Code loads every `.md` file in this folder as project memory. A file with a `paths:` list in its frontmatter loads only when Claude reads or edits a file that matches one of the globs. A file without `paths:` loads in every session. The commands and the steps to land a change are in [`CLAUDE.md`](../../CLAUDE.md). The reasons behind the rules are in [`decisions/`](../../decisions/README.md), one record per decision.
 
 ## Index
 
@@ -19,14 +19,14 @@ Claude Code loads every `.md` file in this folder as project memory. A file with
 - One palette. Colors come from the `mb-*` tokens in `app/globals.css`, never from hex values in components ([0011](../../decisions/0011-matte-black-palette-replaces-catppuccin.md)).
 - Full-height containers use `h-dvh`, never `h-screen` ([0007](../../decisions/0007-dynamic-viewport-heights.md)).
 - The `.md` file is the source of a blog post. The generated module is never edited ([0013](../../decisions/0013-markdown-bodies-compiled-by-a-pre-hook.md)).
-- No new comments in any source file ([0022](../../decisions/0022-no-new-comments.md)).
+- No comments in any source file ([0025](../../decisions/0025-no-comments-in-the-source.md)).
 - `main` takes a change only through a pull request whose checks pass ([0021](../../decisions/0021-github-actions-gates-main.md)).
 - The repo is public. Nothing private goes into a commit, a doc or a post ([0015](../../decisions/0015-changes-land-through-branches-and-pull-requests.md)).
 
 ## Reading order for a new task
 
-1. `CLAUDE.md` at the repo root, for the commands, layout and architecture.
-2. `workflow.md` and `architecture.md`, which load every session.
+1. `CLAUDE.md` at the repo root, for the commands and how a change lands.
+2. `workflow.md` and `architecture.md`, which load every session, for the process, layout and architecture.
 3. The scoped file for the folder you are about to edit. It loads when you open a matching file.
 4. The decision record named in that rule, when you need the reason or the alternatives.
 

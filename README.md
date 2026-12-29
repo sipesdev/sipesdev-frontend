@@ -15,7 +15,7 @@ My personal portfolio website, built with Next.js 16, React 19, and Tailwind CSS
 
 ## Getting Started
 
-Node 24, as pinned in `.nvmrc`; 22.18 is the oldest version that runs `npm run lint`.
+Node 24, as pinned in `.nvmrc`.
 
 ```bash
 npm ci
@@ -30,7 +30,7 @@ Open [http://localhost:3000](http://localhost:3000) to view the terminal.
 |------------------------|---------------------------------------------------|
 | `npm run dev`          | Start development server                          |
 | `npm run build`        | Static export build to `out/`                     |
-| `npm run lint`         | Fail on new comments, then run ESLint              |
+| `npm run lint`         | Run ESLint, which also fails on comments           |
 | `npm run typecheck`    | Generate route types, then `tsc --noEmit`          |
 | `npm run test`         | Run Vitest tests in watch mode                     |
 | `npm run test:run`     | Run all Vitest tests once                          |
@@ -84,7 +84,8 @@ public/
   blog/<slug>/              # Post images
 scripts/
   generate-blog-content.mjs # Compiles the .md bodies into a TS module
-  check-comments.mts        # Fails on new comments (part of npm run lint)
+lint/
+  no-comments.mjs           # ESLint rule that fails on comments
 
 __tests__/                  # Tests mirroring source structure
 .github/                    # Checks workflow and pull request template
