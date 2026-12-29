@@ -20,11 +20,11 @@ The site is a static export ([0001](0001-static-export-with-no-server-runtime.md
 
 On 28 December 2026 the owner chose to fix now and add Dependabot.
 
-- `npm audit fix`, without `--force`, updated `package-lock.json` and left the ranges in `package.json` as they were. It ran with npm 11, the version CI uses, because npm 10.9.8 crashes on this lock file.
+- `npm audit fix`, without `--force`, updated `package-lock.json` and left the ranges in `package.json` as they were. It ran with npm 11, the version CI uses, because `npm audit fix` in npm 10.9.8 crashed on the lock file as it was before the fix.
 - `.github/dependabot.yml` checks `npm` and `github-actions` monthly and puts the updates of each in one group.
 - For `npm` it ignores `version-update:semver-major`, so one major release cannot break the grouped pull request. This does not hold back security updates: Dependabot's [options reference](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference) says that `update-types` under `allow` affects only version updates, and Dependabot's source skips `update-types` under `ignore` too when it makes a security update.
 - Dependabot alerts and security updates are repository settings on GitHub, not part of the file. They are turned on after this change lands.
-- `next.config.ts` sets `agentRules: false` and `experimental.agentUpgrade: false`. The first stops `next dev` writing agent instructions to `AGENTS.md`, and the second turns off the upgrade reminders of `next dev` and `next build`, which can stop a run by a coding agent. The repository's instructions live in `CLAUDE.md`, and Dependabot is what reports updates here.
+- `next.config.ts` sets `agentRules: false` and `experimental.agentUpgrade: false`. `next dev` writes two blocks to `AGENTS.md`: `agentRules: false` stops the agent instructions, and `experimental.agentUpgrade: false` stops the upgrade instructions. The second also turns off the upgrade reminders of `next dev` and `next build`, which can stop a run by a coding agent. The repository's instructions live in `CLAUDE.md`, and Dependabot is what reports updates here.
 - Merging Dependabot's pull requests is the owner's step.
 
 ## Consequences

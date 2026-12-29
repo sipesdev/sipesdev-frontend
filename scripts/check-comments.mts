@@ -32,6 +32,11 @@ const PLATFORMS = [
   "Testing Library",
   "Cloudflare",
   "GitHub Actions",
+  "React",
+  "Vitest",
+  "ESLint",
+  "TypeScript",
+  "Tailwind",
 ];
 const HUNK = /^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/gm;
 
@@ -60,7 +65,7 @@ function lineRange(first: number, count: number): number[] {
 }
 
 function opensWithSoftware(text: string, software: string[]): boolean {
-  return software.some((name) => text.toLowerCase().startsWith(`${name.toLowerCase()}: `));
+  return software.some((name) => text.startsWith(`${name}: `));
 }
 
 function commentsIn({ path, text }: Source, software: string[]) {

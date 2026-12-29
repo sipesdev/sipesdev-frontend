@@ -25,7 +25,7 @@ Add no new comments in any source file, tests included. Say it with a type, a li
 
 A comment may stay when it:
 
-- starts with the name of the outside software that forces the code, then a colon (`jsdom: ...`). The names are `PLATFORMS` in `scripts/check-comments.mts` and the dependencies and development dependencies in `package.json`.
+- starts with the name of the outside software that forces the code, then a colon (`jsdom: ...`). The names are `PLATFORMS` in `scripts/check-comments.mts` and the dependencies and development dependencies in `package.json`. A name is matched with its letter case.
 - links to a page.
 - cites a record that exists in `decisions/`, as `decision 0007` or by its path.
 - is a license header, which holds `copyright` or `SPDX-License-Identifier`.

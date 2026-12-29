@@ -18,7 +18,7 @@ My personal portfolio website, built with Next.js 16, React 19, and Tailwind CSS
 Node 24, as pinned in `.nvmrc`; 22.18 is the oldest version that runs `npm run lint`.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
