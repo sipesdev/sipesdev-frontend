@@ -62,7 +62,7 @@ ruleTester.run("no-comments", noComments as Rule.RuleModule, {
     },
     {
       name: "allows a comment that cites a listed decision by path",
-      code: "// Kept on (decisions/0011-web-analytics.md).\nconst a = 1;",
+      code: "// Kept on (decisions/0011-matte-black-palette-replaces-catppuccin.md).\nconst a = 1;",
       options: OPTIONS,
     },
     {
@@ -160,7 +160,7 @@ ruleTester.run("no-comments", noComments as Rule.RuleModule, {
     },
     {
       name: "reports a decision path that has no record",
-      code: "// Kept on (decisions/9999-web-analytics.md).\nconst a = 1;",
+      code: "// Kept on (decisions/9999-no-such-record.md).\nconst a = 1;",
       options: OPTIONS,
       errors: reportedAt(1),
     },

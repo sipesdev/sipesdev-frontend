@@ -53,7 +53,7 @@ const components: Components = {
       {children}
     </pre>
   ),
-  // react-markdown: passes fenced code to the code override too, so the wrapper's [&_pre_code] rules undo its style.
+  // react-markdown: passes fenced code to the code override too, so the wrapper's [&_pre_code] rules undo its background, padding and color.
   code: ({ children }) => (
     <code className="bg-mb-surface0 text-mb-accent2 rounded px-1 py-0.5 text-[0.9em]">
       {children}
