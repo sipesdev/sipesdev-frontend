@@ -15,7 +15,7 @@ Posts are written as Markdown files in `content/blog/`, and the code needs them 
 
 ## Decision
 
-`scripts/generate-blog-content.mjs` reads every `content/blog/*.md` and writes `lib/generated/blog-content.ts`, which exports the `POST_BODIES` map from slug to body string. `lib/blog.ts` imports it. The reason is in the header comment of the script: "Precompiling to a .ts module keeps content loading bundler-agnostic". The same comment says the module resolves "the same way in the Next build and in Vitest, with no bundler-specific `.md` loader config to keep in sync."
+`scripts/generate-blog-content.mjs` reads every `content/blog/*.md` and writes `lib/generated/blog-content.ts`, which exports the `POST_BODIES` map from slug to body string. `lib/blog.ts` imports it. The reason was in the header comment of the script: "Precompiling to a .ts module keeps content loading bundler-agnostic". The same comment said the module resolves "the same way in the Next build and in Vitest, with no bundler-specific `.md` loader config to keep in sync."
 
 `package.json` has a `generate:blog` script, and these hooks run it first:
 

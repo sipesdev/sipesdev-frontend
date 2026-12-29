@@ -6,7 +6,6 @@ interface CopyLinkButtonProps {
   url: string;
 }
 
-// Small client island so the article page stays a server component (crawlable).
 export function CopyLinkButton({ url }: CopyLinkButtonProps) {
   const [copied, setCopied] = useState(false);
 

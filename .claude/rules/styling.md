@@ -37,7 +37,7 @@ Tailwind v4 is configured in CSS, not in a `tailwind.config` file:
 | Errors                              | `text-mb-danger`                                      |
 | Muted text (descending)             | `text-mb-subtext1` > `text-mb-subtext0` > `text-mb-overlay1` > `text-mb-overlay0` |
 | Surface backgrounds (light to dark) | `bg-mb-surface2` > `bg-mb-surface1` > `bg-mb-surface0` |
-| Deep background / prompt bar        | `bg-mb-bar`                                           |
+| Deep background (fenced code)       | `bg-mb-bar`                                           |
 
 ### Role Notes
 
@@ -46,6 +46,10 @@ Tailwind v4 is configured in CSS, not in a `tailwind.config` file:
 - `mb-blue` (`#7aa2f7`) is for links only; `mb-blue-bright` (`#a9c1ff`) is the hover state.
 - `mb-magenta` (`#c678dd`) is a rare accent — use sparingly.
 - `mb-danger` (`#b91c1c`) is errors only.
+- `mb-surface1` (`#2a2a2a`) is for borders and elevated surfaces. The components use it only for borders so far.
+- `mb-surface2` (`#3a3a3a`) is for the rule under the `projects` table header and the text selection background.
+- `mb-overlay0` (`#565658`) is for faint separators and the usage hints in `help`.
+- `mb-overlay1` (`#6e6e70`) is for muted text: post dates in the terminal, `help` descriptions, the last line of `github` and the autocomplete ghost text.
 
 ## Link Styling
 
@@ -85,6 +89,9 @@ Text selection uses `mb-surface2` background with `mb-bright` foreground, define
 - Text size is responsive: `text-sm sm:text-base`.
 - Use `gap-*` and `flex` / `flex-wrap` for horizontal layouts (e.g., skill badges, section lists).
 - Badge-like elements use `px-2 py-0.5 text-sm rounded bg-mb-surface0`.
+- The wrapper in `components/output/PostBody.tsx` needs `whitespace-normal` to undo the `whitespace-pre-wrap` it inherits in the terminal. Without it, Markdown line breaks inside a paragraph show as line breaks.
+- The `[&_pre_code]` classes on that wrapper reset the background, padding and text color of fenced code, so it sits flush inside its `<pre>` box. react-markdown passes fenced code to the `code` override too, so the override's `text-[0.9em]` and `rounded` still apply to it.
+- `PostBody.tsx` uses a plain `<img>` because Markdown gives no image dimensions for `next/image`.
 
 ## Viewport Heights
 

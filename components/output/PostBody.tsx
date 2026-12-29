@@ -2,10 +2,6 @@ import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type { Components } from "react-markdown";
 
-// Markdown element overrides, styled with matte-black `mb-*` tokens. Each
-// override takes only the props it needs (never spreads react-markdown's
-// `node` prop onto the DOM). Fenced code blocks are handled by the wrapper's
-// `[&_pre_code]` rules below, so the `code` override only styles inline code.
 const components: Components = {
   h1: ({ children }) => (
     <h1 className="text-mb-accent text-2xl font-bold mt-6 mb-3">{children}</h1>
@@ -57,14 +53,14 @@ const components: Components = {
       {children}
     </pre>
   ),
+  // react-markdown: passes fenced code to the code override too, so the wrapper's [&_pre_code] rules undo its background, padding and color.
   code: ({ children }) => (
     <code className="bg-mb-surface0 text-mb-accent2 rounded px-1 py-0.5 text-[0.9em]">
       {children}
     </code>
   ),
   img: ({ src, alt }) => (
-    // Markdown carries no intrinsic dimensions, so next/image is unsuitable here.
-    // eslint-disable-next-line @next/next/no-img-element
+    // eslint-disable-next-line @next/next/no-img-element -- Markdown gives no image size, which next/image needs
     <img
       src={typeof src === "string" ? src : ""}
       alt={alt ?? ""}
@@ -88,10 +84,6 @@ interface PostBodyProps {
   body: string;
 }
 
-// Shared renderer for a post's markdown body. Used both inline in the terminal
-// (BlogPostOutput) and on the standalone article page (app/blog/[slug]).
-// `whitespace-normal` resets the terminal's inherited `whitespace-pre-wrap`;
-// the `[&_pre_code]` rules keep fenced code blocks flush inside their <pre> box.
 export function PostBody({ body }: PostBodyProps) {
   return (
     <div className="whitespace-normal max-w-2xl [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_pre_code]:text-mb-text">

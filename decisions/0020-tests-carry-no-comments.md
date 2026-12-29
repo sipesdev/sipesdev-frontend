@@ -3,6 +3,7 @@
 ## Status
 
 Accepted on 28 December 2026.
+Superseded by [0025](0025-no-comments-in-the-source.md).
 Amended by [0022](0022-no-new-comments.md): the rule covers every source file, a license header may also stay, a comment about outside software starts with its name, and `npm run lint` checks TypeScript and JavaScript.
 
 ## Context

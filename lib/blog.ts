@@ -1,7 +1,4 @@
 import type { Post } from "./types";
-// Post bodies come from a generated module compiled from content/blog/*.md by
-// scripts/generate-blog-content.mjs (run via the pre{build,dev,test} npm hooks).
-// This is bundler-agnostic — a plain .ts import that works in Turbopack and Vitest.
 import { POST_BODIES } from "./generated/blog-content";
 
 export const POSTS: Post[] = [
@@ -21,8 +18,6 @@ export function getPost(slug: string): Post | undefined {
   return POSTS.find((post) => post.slug === slug);
 }
 
-// Display dates in American MM-DD-YYYY. The stored `date` stays ISO (YYYY-MM-DD)
-// so <time dateTime>, OpenGraph publishedTime, and the sitemap stay machine-readable.
 export function formatDate(iso: string): string {
   const [year, month, day] = iso.split("-");
   return `${month}-${day}-${year}`;

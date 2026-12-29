@@ -28,8 +28,6 @@ export const TerminalInput = forwardRef<HTMLInputElement, TerminalInputProps>(
     const [menuOpen, setMenuOpen] = useState(false);
     const [menuMatches, setMenuMatches] = useState<string[]>([]);
     const [menuIndex, setMenuIndex] = useState(0);
-    // cursorAtEnd gates ghost rendering (cheap, allowed to lag a frame on caret moves).
-    // ArrowRight acceptance reads selectionStart from the DOM directly to avoid acting on stale state.
     const [cursorAtEnd, setCursorAtEnd] = useState(true);
     const internalRef = useRef<HTMLInputElement>(null);
 
@@ -238,8 +236,6 @@ export const TerminalInput = forwardRef<HTMLInputElement, TerminalInputProps>(
             ref={setRefs}
             type="text"
             value={value}
-            // Content-sized width so the ghost text sits flush after the typed
-            // characters. Relies on JetBrains Mono being loaded (1ch == 1 glyph).
             style={{ width: `${Math.max(value.length, 1)}ch` }}
             onChange={handleChange}
             onKeyDown={handleKeyDown}

@@ -1,16 +1,3 @@
-/**
- * Unit tests for the command registry system at lib/commands.ts.
- *
- * The command registry is the backbone of the terminal application. It stores
- * Command objects keyed by lowercase name and provides lookup, execution,
- * autocomplete filtering, and enumeration APIs.
- *
- * Side-effect import of "@/lib/registerCommands" populates the registry with
- * all production commands before any test runs.
- */
-
-// Side-effect import: populates the global command registry with all commands
-// defined in registerCommands.tsx (help, about, projects, contact, skills, etc.)
 import "@/lib/registerCommands";
 
 import {
@@ -21,10 +8,6 @@ import {
   getCommands,
 } from "@/lib/commands";
 
-// ---------------------------------------------------------------------------
-// Constants derived from the actual registration file for assertion.
-// These are the commands registered in lib/registerCommands.tsx.
-// ---------------------------------------------------------------------------
 const EXPECTED_COMMAND_NAMES = [
   "about",
   "banner",
@@ -42,9 +25,6 @@ const EXPECTED_COMMAND_NAMES = [
   "whoami",
 ];
 
-// ---------------------------------------------------------------------------
-// getCommands() - Full Map access
-// ---------------------------------------------------------------------------
 describe("getCommands()", () => {
   it("returns a Map instance", () => {
     const commands = getCommands();
@@ -69,9 +49,6 @@ describe("getCommands()", () => {
   });
 });
 
-// ---------------------------------------------------------------------------
-// registerCommand() - Adding commands to the registry
-// ---------------------------------------------------------------------------
 describe("registerCommand()", () => {
   it("adds a new command to the registry", () => {
     const testCommandName = "__test_register_cmd__";
@@ -125,9 +102,6 @@ describe("registerCommand()", () => {
   });
 });
 
-// ---------------------------------------------------------------------------
-// executeCommand() - Running commands by input string
-// ---------------------------------------------------------------------------
 describe("executeCommand()", () => {
   it("returns null for an empty string input", () => {
     expect(executeCommand("")).toBeNull();
@@ -138,7 +112,6 @@ describe("executeCommand()", () => {
   });
 
   it("returns the expected output for a valid command (whoami)", () => {
-    // 'whoami' returns the string "michael"
     const result = executeCommand("whoami");
     expect(result).toBe("michael");
   });
@@ -185,9 +158,6 @@ describe("executeCommand()", () => {
   });
 });
 
-// ---------------------------------------------------------------------------
-// getCommandNames() - Sorted list of registered command names
-// ---------------------------------------------------------------------------
 describe("getCommandNames()", () => {
   it("returns an array", () => {
     const names = getCommandNames();
@@ -215,18 +185,13 @@ describe("getCommandNames()", () => {
   });
 });
 
-// ---------------------------------------------------------------------------
-// getMatchingCommands() - Autocomplete filtering by prefix
-// ---------------------------------------------------------------------------
 describe("getMatchingCommands()", () => {
   it("returns commands matching a prefix", () => {
-    // 'he' should match 'help'
     const matches = getMatchingCommands("he");
     expect(matches).toContain("help");
   });
 
   it("returns multiple matches when prefix is shared", () => {
-    // 'c' should match 'clear' and 'contact'
     const matches = getMatchingCommands("c");
     expect(matches).toContain("clear");
     expect(matches).toContain("contact");
@@ -254,12 +219,8 @@ describe("getMatchingCommands()", () => {
     expect(matches).toEqual(sorted);
   });
 
-  it("returns an empty array for empty string (everything starts with empty)", () => {
-    // This is a quirk: every string starts with "", so all commands match.
-    // Actually "".startsWith("") is true, so getMatchingCommands("") returns all.
-    // Let's verify the actual behavior of the implementation.
+  it("returns every command for an empty string", () => {
     const matches = getMatchingCommands("");
-    // Every command name starts with "", so all should be returned.
     expect(matches.length).toBe(getCommandNames().length);
   });
 });

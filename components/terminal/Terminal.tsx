@@ -17,9 +17,6 @@ export function Terminal() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const nextId = useRef(0);
   const commandHistoryRef = useRef(commandHistory);
-  // Keep the ref in sync so the memoized processCommand (deps: []) can read the
-  // latest command history when handling the `history` command. Updated in an
-  // effect rather than during render (refs must not be mutated while rendering).
   useEffect(() => {
     commandHistoryRef.current = commandHistory;
   }, [commandHistory]);

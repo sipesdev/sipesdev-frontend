@@ -81,7 +81,8 @@ This is a static-export Next.js 16 application with React 19 that renders a term
 | `lib/types.ts`     | TypeScript interfaces: Command, HistoryEntry, Project, Post. |
 | `content/blog/`    | Post bodies as `<slug>.md` files, the source of truth. |
 | `public/blog/<slug>/` | Post images, referenced as `/blog/<slug>/*.jpg`. |
-| `scripts/`         | `generate-blog-content.mjs` (build step) and `check-comments.mts` (the comment check in `npm run lint`). |
+| `scripts/`         | Build-time scripts (`generate-blog-content.mjs`). |
+| `lint/`            | `no-comments.mjs`, the `local/no-comments` ESLint rule. `eslint.config.mjs` registers it and lists the software names. |
 | `app/fonts/`       | Self-hosted JetBrains Mono and its license.      |
 | `e2e/`             | Playwright mobile-viewport specs.                |
 | `decisions/`       | Numbered decision records, linked from the rules. |

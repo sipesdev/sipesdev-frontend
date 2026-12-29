@@ -1,7 +1,3 @@
-/**
- * Integration tests for the `blog` command routed through the real registry
- * (executeCommand). Importing @/lib/registerCommands populates the registry.
- */
 import type { ReactNode } from "react";
 import { render, screen } from "@testing-library/react";
 import "@/lib/registerCommands";

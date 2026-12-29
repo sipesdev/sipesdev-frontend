@@ -44,7 +44,7 @@ Also run `npm run test:e2e` when the change touches layout, viewport height or t
 
 ## Blog posts
 
-A post follows the steps in `CLAUDE.md` under "Adding a post". Its style rules apply to every post ([0014](../../decisions/0014-blog-writing-style.md)):
+A post follows the steps in `README.md` under "Add a post". Its style rules apply to every post ([0014](../../decisions/0014-blog-writing-style.md)):
 
 - No em dashes and no en dashes in their place. Write a range as "16 to 22". Replace a dash with a comma by default, and with a colon or a sentence break where a comma would run on.
 - Avoid stock AI phrasing: "It's not X, it's Y", "not just X but Y", "X rather than Y" reveals, "Here's the thing", "crucial", "delve", "landscape".
@@ -69,7 +69,7 @@ A choice that someone may reopen later also gets a record. Add the next numbered
 ## Source
 
 - No emojis in source files, comments, tests or docs.
-- Add no new comments in any source file, tests included, and leave old ones until the code they describe changes ([0022](../../decisions/0022-no-new-comments.md)). A comment may stay when it starts with the outside software that forces the code (`jsdom: ...`), links to a page, cites a record in `decisions/`, or is a license header or a tool directive. `npm run lint` checks TypeScript and JavaScript; the rule also covers CSS, YAML and the rest.
+- No comments in any source file, tests included ([0025](../../decisions/0025-no-comments-in-the-source.md)). A comment may stay when it opens with the name of the outside software that forces the code, then a colon (`jsdom: ...`), holds a link, cites a record in `decisions/`, or is a license header or a tool directive. `npm run lint` checks TypeScript and JavaScript. The rule also covers CSS, YAML, TOML and Markdown, where only review catches a comment.
 
 ## Before acting
 
