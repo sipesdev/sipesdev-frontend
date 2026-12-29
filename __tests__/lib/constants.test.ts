@@ -12,6 +12,7 @@
 import {
   USER,
   LINKS,
+  SITE_URL,
   PROJECTS,
   SKILLS,
   ASCII_BANNER,
@@ -65,6 +66,12 @@ describe("LINKS constant", () => {
   it("has an 'email' that contains '@'", () => {
     expect(typeof LINKS.email).toBe("string");
     expect(LINKS.email).toContain("@");
+  });
+});
+
+describe("SITE_URL constant", () => {
+  it("SITE_URL has no trailing slash", () => {
+    expect(SITE_URL).not.toMatch(/\/$/);
   });
 });
 

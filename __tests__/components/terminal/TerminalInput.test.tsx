@@ -14,7 +14,7 @@
 // Side-effect import: populates the global command registry for tab-completion tests
 import "@/lib/registerCommands";
 
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { TerminalInput } from "@/components/terminal/TerminalInput";
 import { createRef } from "react";
@@ -534,6 +534,20 @@ describe("TerminalInput - Right Arrow accepts ghost", () => {
     // caret back to the end rather than accept the ghost suggestion.
     await user.keyboard("{ArrowLeft}");
     await user.keyboard("{ArrowRight}");
+
+    expect(input.value).toBe("ec");
+  });
+
+  it("does not accept the ghost when the caret moved without a selection event", async () => {
+    const { user } = renderInput();
+    const input = getInput();
+
+    await user.click(input);
+    await user.type(input, "ec");
+    input.setSelectionRange(0, 0);
+    expect(screen.getByTestId("ghost-suffix")).toBeInTheDocument();
+
+    fireEvent.keyDown(input, { key: "ArrowRight" });
 
     expect(input.value).toBe("ec");
   });
